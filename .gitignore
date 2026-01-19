@@ -1,5 +1,6 @@
 # md 파일 제외 (문서는 별도 관리)
 *.md
+!README.md
 
 # Python
 __pycache__/
