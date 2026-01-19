@@ -62,8 +62,37 @@
 │   └── utils/          # 유틸리티
 ├── slurm/              # Slurm sbatch 스크립트
 ├── scripts/            # 실행 스크립트
-└── configs/            # 설정 파일
+├── configs/            # 설정 파일
+└── results_from_server/  # 실험 결과
+    ├── logs/           # Slurm 로그
+    └── outputs/        # 메트릭 및 예측 결과
 ```
+
+### 디렉토리 링크
+
+| 디렉토리 | 설명 |
+|----------|------|
+| [src/](./src/) | 소스 코드 |
+| [src/scenarios/](./src/scenarios/) | 실험 시나리오 코드 (S1~S6) |
+| [src/preprocess/](./src/preprocess/) | 전처리 파이프라인 |
+| [src/infer/](./src/infer/) | 추론 코드 |
+| [src/eval/](./src/eval/) | 평가 메트릭 |
+| [slurm/](./slurm/) | Slurm sbatch 스크립트 |
+| [scripts/](./scripts/) | 환경 설정 스크립트 |
+| [configs/](./configs/) | 설정 파일 |
+| [results_from_server/](./results_from_server/) | 실험 결과 |
+| [results_from_server/logs/](./results_from_server/logs/) | Slurm 실행 로그 |
+| [results_from_server/outputs/](./results_from_server/outputs/) | 메트릭 및 예측 결과 |
+
+### 실험 결과 바로가기
+
+| 시나리오 | 결과 |
+|----------|------|
+| S1 베이스라인 | [metrics.json](./results_from_server/outputs/s1_baseline_analysis/20260120_022852/metrics.json) |
+| S2 전처리 비교 | [metrics.json](./results_from_server/outputs/s2_preprocess_comparison/20260120_023432/metrics.json) |
+| S3 Long-context | [metrics.json](./results_from_server/outputs/s3_longcontext_models/20260120_073739/metrics.json) |
+| S5 피벗 번역 | [metrics.json](./results_from_server/outputs/s5_pivot_translation/20260120_035903/metrics.json) |
+| S6 모델 규모 | [metrics.json](./results_from_server/outputs/s6_model_scale/20260120_040849/metrics.json) |
 
 ---
 
