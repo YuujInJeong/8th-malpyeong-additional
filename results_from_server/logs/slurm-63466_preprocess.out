@@ -1,0 +1,27 @@
+==============================================
+[INFO] === PREPROCESS JOB START ===
+[INFO] job=63466
+[INFO] job_name=preprocess
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g2
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 02:15:26 AM KST
+==============================================
+
+[INFO] === CONFIGURATION ===
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] VERSION=all
+==============================================
+
+[INFO] === CONDA ACTIVATION ===
+[OK] Conda env activated
+[OK] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+
+[INFO] === DIRECTORY CHECK ===
+[INFO] INPUT_DIR=/data/guswns0429/repos/malpyeong_parliament/raw
+[INFO] OUTPUT_DIR=/data/guswns0429/repos/malpyeong_parliament/data/processed
+[INFO] JSON 파일 수: 4
+
+[INFO] === PREPROCESSING START ===
+[INFO] version=all

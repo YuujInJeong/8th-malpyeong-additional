@@ -1,0 +1,12 @@
+/data/guswns0429/anaconda3/envs/nams/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+You passed `num_labels=3` which is incompatible to the `id2label` map of length `2`.
+You passed `num_labels=3` which is incompatible to the `id2label` map of length `2`.
+You passed `num_labels=3` which is incompatible to the `id2label` map of length `2`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.50it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.29it/s]
+This is a friendly reminder - the current text generation call has exceeded the model's predefined maximum length (2048). Depending on the model, you may observe exceptions, performance degradation, or nothing at all.
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:00<00:01,  3.82it/s] 33%|███▎      | 2/6 [00:00<00:00,  4.89it/s] 67%|██████▋   | 4/6 [00:00<00:00,  7.67it/s]100%|██████████| 6/6 [00:00<00:00,  9.05it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 58.84it/s]
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:00<00:01,  3.91it/s] 33%|███▎      | 2/6 [00:00<00:00,  5.94it/s] 67%|██████▋   | 4/6 [00:00<00:00,  8.34it/s]100%|██████████| 6/6 [00:00<00:00, 10.01it/s]100%|██████████| 6/6 [00:00<00:00,  8.57it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 86.81it/s]

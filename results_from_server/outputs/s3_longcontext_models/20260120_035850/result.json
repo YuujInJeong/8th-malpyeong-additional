@@ -1,0 +1,16 @@
+{
+  "scenario_name": "s3_longcontext_models",
+  "timestamp": "20260120_035850",
+  "config": {
+    "scenario_name": "s3_longcontext_models",
+    "description": "Long-context 모델 비교 실험",
+    "data_version": "v2",
+    "max_samples": 50,
+    "output_dir": "outputs",
+    "seed": 42
+  },
+  "metrics": {},
+  "duration_seconds": 7.890139,
+  "status": "failed",
+  "error_message": "Seq2SeqSummarizer.__init__() got an unexpected keyword argument 'load_in_4bit'"
+}

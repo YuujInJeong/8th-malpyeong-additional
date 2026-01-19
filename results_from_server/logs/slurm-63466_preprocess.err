@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/guswns0429/anaconda3/envs/nams/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/data/guswns0429/anaconda3/envs/nams/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/data/guswns0429/repos/malpyeong_parliament/src/preprocess/pipeline.py", line 27, in <module>
+    from sklearn.feature_extraction.text import TfidfVectorizer
+ModuleNotFoundError: No module named 'sklearn'

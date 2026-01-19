@@ -1,0 +1,309 @@
+==============================================
+[INFO] === SCENARIO 3: LONG-CONTEXT MODELS ===
+[INFO] job=63477
+[INFO] job_name=s3_longctx
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 07:37:34 AM KST
+==============================================
+Tue Jan 20 07:37:34 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 30%   32C    P8              33W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[OK] Conda activated: /data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] torch=2.7.1+cu118
+[INFO] cuda=True
+[INFO] device=NVIDIA GeForce RTX 3090
+[INFO] gpu_memory=25.4GB
+
+[INFO] === RUNNING SCENARIO 3 ===
+[INFO] 비교 모델: baseline_truncate, phi2
+[INFO] (longchat, yarn_mistral 추가하려면 --models 옵션 수정)
+[INFO] Scenario: s3_longcontext_models
+[INFO] Timestamp: 20260120_073739
+[INFO] Output dir: outputs/s3_longcontext_models/20260120_073739
+============================================================
+[INFO] === NAMS Experiment Environment Info ===
+[INFO] timestamp=2026-01-20T07:37:39.179113
+[INFO] hostname=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] python_version=3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+[INFO] slurm_job_id=63477
+[INFO] slurm_job_name=s3_longctx
+[INFO] slurm_partition=batch_ugrad
+[INFO] slurm_nodelist=aurora-g7
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+[INFO] torch_version=2.7.1+cu118
+[INFO] cuda_available=True
+[INFO] cuda_version=11.8
+[INFO] gpu_count=1
+[INFO] gpu_0_name=NVIDIA GeForce RTX 3090
+[INFO] gpu_0_memory=25.4GB
+============================================================
+
+[STEP 1] 시나리오 실행: s3_longcontext_models
+[INFO] step_start=2026-01-20T07:37:39.215055
+
+[STEP 2] Setup
+[INFO] step_start=2026-01-20T07:37:39.215072
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v2/processed_data.json
+[INFO] 로드된 문서 수: 2222
+[INFO] 긴 문서 필터링: 2222 -> 1963
+
+[STEP] 모델 로드: baseline_truncate
+[INFO] step_start=2026-01-20T07:37:49.381250
+[INFO] Summarizer initialized: gogamza/kobart-summarization
+[INFO] Device: cuda
+
+[STEP] 모델 로드: gogamza/kobart-summarization
+[INFO] step_start=2026-01-20T07:37:55.680236
+[TIMING] Tokenizer 로드 started at 2026-01-20T07:37:55.680257
+[TIMING] Tokenizer 로드 completed in 2.22 seconds
+[TIMING] Model 로드 started at 2026-01-20T07:37:57.899540
+[TIMING] Model 로드 completed in 1.60 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T07:37:59.499644
+[INFO] model=gogamza/kobart-summarization
+[INFO] device=cuda
+[INFO] params=123.9M
+
+[STEP] 모델 로드: phi2
+[INFO] step_start=2026-01-20T07:37:59.499672
+[INFO] Summarizer initialized: microsoft/phi-2
+[INFO] Device: cuda
+
+[STEP] 모델 로드: microsoft/phi-2
+[INFO] step_start=2026-01-20T07:37:59.499827
+[TIMING] Tokenizer 로드 started at 2026-01-20T07:37:59.499836
+[TIMING] Tokenizer 로드 completed in 0.75 seconds
+[TIMING] Model 로드 started at 2026-01-20T07:38:00.245932
+[TIMING] Model 로드 completed in 1.99 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T07:38:02.233578
+[INFO] model=microsoft/phi-2
+[INFO] device=cuda
+[INFO] quantization=none
+[DONE] Setup
+[INFO] step_end=2026-01-20T07:38:03.263967
+
+[STEP 3] Experiment
+[INFO] step_start=2026-01-20T07:38:03.263994
+
+[STEP] 모델 baseline_truncate 요약 생성
+[INFO] step_start=2026-01-20T07:38:03.264011
+[INFO] max_input: 1024
+[TIMING] baseline_truncate 요약 started at 2026-01-20T07:38:03.264026
+[PROGRESS] baseline_truncate 처리: 1/50 (2.0%)
+[PROGRESS] baseline_truncate 처리: 2/50 (4.0%)
+[PROGRESS] baseline_truncate 처리: 3/50 (6.0%)
+[PROGRESS] baseline_truncate 처리: 4/50 (8.0%)
+[PROGRESS] baseline_truncate 처리: 5/50 (10.0%)
+[PROGRESS] baseline_truncate 처리: 6/50 (12.0%)
+[PROGRESS] baseline_truncate 처리: 7/50 (14.0%)
+[PROGRESS] baseline_truncate 처리: 8/50 (16.0%)
+[PROGRESS] baseline_truncate 처리: 9/50 (18.0%)
+[PROGRESS] baseline_truncate 처리: 10/50 (20.0%)
+[PROGRESS] baseline_truncate 처리: 11/50 (22.0%)
+[PROGRESS] baseline_truncate 처리: 12/50 (24.0%)
+[PROGRESS] baseline_truncate 처리: 13/50 (26.0%)
+[PROGRESS] baseline_truncate 처리: 14/50 (28.0%)
+[PROGRESS] baseline_truncate 처리: 15/50 (30.0%)
+[PROGRESS] baseline_truncate 처리: 16/50 (32.0%)
+[PROGRESS] baseline_truncate 처리: 17/50 (34.0%)
+[PROGRESS] baseline_truncate 처리: 18/50 (36.0%)
+[PROGRESS] baseline_truncate 처리: 19/50 (38.0%)
+[PROGRESS] baseline_truncate 처리: 20/50 (40.0%)
+[PROGRESS] baseline_truncate 처리: 21/50 (42.0%)
+[PROGRESS] baseline_truncate 처리: 22/50 (44.0%)
+[PROGRESS] baseline_truncate 처리: 23/50 (46.0%)
+[PROGRESS] baseline_truncate 처리: 24/50 (48.0%)
+[PROGRESS] baseline_truncate 처리: 25/50 (50.0%)
+[PROGRESS] baseline_truncate 처리: 26/50 (52.0%)
+[PROGRESS] baseline_truncate 처리: 27/50 (54.0%)
+[PROGRESS] baseline_truncate 처리: 28/50 (56.0%)
+[PROGRESS] baseline_truncate 처리: 29/50 (58.0%)
+[PROGRESS] baseline_truncate 처리: 30/50 (60.0%)
+[PROGRESS] baseline_truncate 처리: 31/50 (62.0%)
+[PROGRESS] baseline_truncate 처리: 32/50 (64.0%)
+[PROGRESS] baseline_truncate 처리: 33/50 (66.0%)
+[PROGRESS] baseline_truncate 처리: 34/50 (68.0%)
+[PROGRESS] baseline_truncate 처리: 35/50 (70.0%)
+[PROGRESS] baseline_truncate 처리: 36/50 (72.0%)
+[PROGRESS] baseline_truncate 처리: 37/50 (74.0%)
+[PROGRESS] baseline_truncate 처리: 38/50 (76.0%)
+[PROGRESS] baseline_truncate 처리: 39/50 (78.0%)
+[PROGRESS] baseline_truncate 처리: 40/50 (80.0%)
+[PROGRESS] baseline_truncate 처리: 41/50 (82.0%)
+[PROGRESS] baseline_truncate 처리: 42/50 (84.0%)
+[PROGRESS] baseline_truncate 처리: 43/50 (86.0%)
+[PROGRESS] baseline_truncate 처리: 44/50 (88.0%)
+[PROGRESS] baseline_truncate 처리: 45/50 (90.0%)
+[PROGRESS] baseline_truncate 처리: 46/50 (92.0%)
+[PROGRESS] baseline_truncate 처리: 47/50 (94.0%)
+[PROGRESS] baseline_truncate 처리: 48/50 (96.0%)
+[PROGRESS] baseline_truncate 처리: 49/50 (98.0%)
+[PROGRESS] baseline_truncate 처리: 50/50 (100.0%)
+[TIMING] baseline_truncate 요약 completed in 51.71 seconds
+
+[STEP] 모델 phi2 요약 생성
+[INFO] step_start=2026-01-20T07:38:54.974945
+[INFO] max_input: 2048
+[TIMING] phi2 요약 started at 2026-01-20T07:38:54.974980
+[PROGRESS] phi2 처리: 1/50 (2.0%)
+[PROGRESS] phi2 처리: 2/50 (4.0%)
+[PROGRESS] phi2 처리: 3/50 (6.0%)
+[PROGRESS] phi2 처리: 4/50 (8.0%)
+[PROGRESS] phi2 처리: 5/50 (10.0%)
+[PROGRESS] phi2 처리: 6/50 (12.0%)
+[PROGRESS] phi2 처리: 7/50 (14.0%)
+[PROGRESS] phi2 처리: 8/50 (16.0%)
+[PROGRESS] phi2 처리: 9/50 (18.0%)
+[PROGRESS] phi2 처리: 10/50 (20.0%)
+[PROGRESS] phi2 처리: 11/50 (22.0%)
+[PROGRESS] phi2 처리: 12/50 (24.0%)
+[PROGRESS] phi2 처리: 13/50 (26.0%)
+[PROGRESS] phi2 처리: 14/50 (28.0%)
+[PROGRESS] phi2 처리: 15/50 (30.0%)
+[PROGRESS] phi2 처리: 16/50 (32.0%)
+[PROGRESS] phi2 처리: 17/50 (34.0%)
+[PROGRESS] phi2 처리: 18/50 (36.0%)
+[PROGRESS] phi2 처리: 19/50 (38.0%)
+[PROGRESS] phi2 처리: 20/50 (40.0%)
+[PROGRESS] phi2 처리: 21/50 (42.0%)
+[PROGRESS] phi2 처리: 22/50 (44.0%)
+[PROGRESS] phi2 처리: 23/50 (46.0%)
+[PROGRESS] phi2 처리: 24/50 (48.0%)
+[PROGRESS] phi2 처리: 25/50 (50.0%)
+[PROGRESS] phi2 처리: 26/50 (52.0%)
+[PROGRESS] phi2 처리: 27/50 (54.0%)
+[PROGRESS] phi2 처리: 28/50 (56.0%)
+[PROGRESS] phi2 처리: 29/50 (58.0%)
+[PROGRESS] phi2 처리: 30/50 (60.0%)
+[PROGRESS] phi2 처리: 31/50 (62.0%)
+[PROGRESS] phi2 처리: 32/50 (64.0%)
+[PROGRESS] phi2 처리: 33/50 (66.0%)
+[PROGRESS] phi2 처리: 34/50 (68.0%)
+[PROGRESS] phi2 처리: 35/50 (70.0%)
+[PROGRESS] phi2 처리: 36/50 (72.0%)
+[PROGRESS] phi2 처리: 37/50 (74.0%)
+[PROGRESS] phi2 처리: 38/50 (76.0%)
+[PROGRESS] phi2 처리: 39/50 (78.0%)
+[PROGRESS] phi2 처리: 40/50 (80.0%)
+[PROGRESS] phi2 처리: 41/50 (82.0%)
+[PROGRESS] phi2 처리: 42/50 (84.0%)
+[PROGRESS] phi2 처리: 43/50 (86.0%)
+[PROGRESS] phi2 처리: 44/50 (88.0%)
+[PROGRESS] phi2 처리: 45/50 (90.0%)
+[PROGRESS] phi2 처리: 46/50 (92.0%)
+[PROGRESS] phi2 처리: 47/50 (94.0%)
+[PROGRESS] phi2 처리: 48/50 (96.0%)
+[PROGRESS] phi2 처리: 49/50 (98.0%)
+[PROGRESS] phi2 처리: 50/50 (100.0%)
+[TIMING] phi2 요약 completed in 663.16 seconds
+[DONE] Experiment
+[INFO] step_end=2026-01-20T07:49:58.161220
+
+[STEP 4] Evaluation
+[INFO] step_start=2026-01-20T07:49:58.161254
+
+[STEP] 모델 baseline_truncate 평가
+[INFO] step_start=2026-01-20T07:49:58.161277
+[TIMING] ROUGE 계산 started at 2026-01-20T07:49:58.161317
+[TIMING] ROUGE 계산 completed in 0.37 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T07:49:58.531340
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.48 seconds, 104.69 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.91 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T07:50:01.440898
+[TIMING] BLEU 계산 completed in 0.05 seconds
+
+[STATS] === baseline_truncate 결과 ===
+[STATS] rouge1=0.0660
+[STATS] rouge2=0.0115
+[STATS] rougeL=0.0629
+[STATS] bert_score_p=0.6452
+[STATS] bert_score_r=0.6561
+[STATS] bert_score_f1=0.6502
+[STATS] bleu=0.0101
+[STATS] length_ratio=1.3211
+[STATS] compression_ratio=0.0074
+[STATS] truncation_rate=1.0000
+[STATS] avg_input_length=36080.3800
+
+[STEP] 모델 phi2 평가
+[INFO] step_start=2026-01-20T07:50:01.493197
+[TIMING] ROUGE 계산 started at 2026-01-20T07:50:01.493213
+[TIMING] ROUGE 계산 completed in 0.00 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T07:50:01.495130
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.48 seconds, 103.85 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.31 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T07:50:03.800298
+[TIMING] BLEU 계산 completed in 0.02 seconds
+
+[STATS] === phi2 결과 ===
+[STATS] rouge1=0.0179
+[STATS] rouge2=0.0000
+[STATS] rougeL=0.0179
+[STATS] bert_score_p=0.5901
+[STATS] bert_score_r=0.6067
+[STATS] bert_score_f1=0.5979
+[STATS] bleu=0.0008
+[STATS] length_ratio=1.3629
+[STATS] compression_ratio=0.0077
+[STATS] truncation_rate=1.0000
+[STATS] avg_input_length=36080.3800
+[DONE] Evaluation
+[INFO] step_end=2026-01-20T07:50:03.820045
+[INFO] Results saved: outputs/s3_longcontext_models/20260120_073739/result.json
+
+[STATS] === 최종 결과 ===
+[STATS] models={'baseline_truncate': {'rouge1': np.float64(0.06598262848262848), 'rouge2': np.float64(0.011507647907647906), 'rougeL': np.float64(0.0629057054057054), 'bert_score_p': 0.6451860666275024, 'bert_score_r': 0.6561374068260193, 'bert_score_f1': 0.6502181887626648, 'bleu': 0.01009344251462216, 'length_ratio': np.float64(1.3211021942237673), 'compression_ratio': np.float64(0.007436223978639136), 'truncation_rate': 1.0, 'avg_input_length': 36080.38}, 'phi2': {'rouge1': np.float64(0.01793939393939394), 'rouge2': np.float64(0.0), 'rougeL': np.float64(0.01793939393939394), 'bert_score_p': 0.5901331305503845, 'bert_score_r': 0.6067257523536682, 'bert_score_f1': 0.5979013442993164, 'bleu': 0.0007877048111377216, 'length_ratio': np.float64(1.3628598808821217), 'compression_ratio': np.float64(0.007709624142801197), 'truncation_rate': 1.0, 'avg_input_length': 36080.38}}
+[STATS] ranking={'rouge1': ['baseline_truncate', 'phi2'], 'rouge2': ['baseline_truncate', 'phi2'], 'rougeL': ['baseline_truncate', 'phi2'], 'bert_score_f1': ['baseline_truncate', 'phi2']}
+============================================================
+[INFO] === Execution Completed ===
+[INFO] end_timestamp=2026-01-20T07:50:03.840165
+============================================================
+
+[INFO] 실험 완료: success
+
+==============================================
+[INFO] === SCENARIO 3 COMPLETE ===
+[INFO] job=63477
+[INFO] end=Tue 20 Jan 2026 07:50:05 AM KST
+==============================================
+
+[INFO] 생성된 결과 파일:
+outputs/s3_longcontext_models/20260120_073739/predictions_baseline_truncate.json
+outputs/s3_longcontext_models/20260120_073739/metrics.json
+outputs/s3_longcontext_models/20260120_073739/predictions_phi2.json
+outputs/s3_longcontext_models/20260120_073739/result.json
+outputs/s3_longcontext_models/20260120_035850/metrics.json
+outputs/s3_longcontext_models/20260120_035850/result.json

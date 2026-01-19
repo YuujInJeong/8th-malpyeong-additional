@@ -17,13 +17,14 @@ __pycache__/
 env/
 venv/
 
-# 데이터 및 출력 (용량 큼)
+# 데이터 (용량 큼)
 raw/
 data/
-outputs/
-logs/
+
+# json 제외하되 results_from_server는 포함
 *.json
 *.jsonl
+!results_from_server/**/*.json
 
 # 모델 캐시
 *.pt

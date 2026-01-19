@@ -1,0 +1,48 @@
+{
+  "models": {
+    "baseline_truncate": {
+      "rouge1": 0.06598262848262848,
+      "rouge2": 0.011507647907647906,
+      "rougeL": 0.0629057054057054,
+      "bert_score_p": 0.6451860666275024,
+      "bert_score_r": 0.6561374068260193,
+      "bert_score_f1": 0.6502181887626648,
+      "bleu": 0.01009344251462216,
+      "length_ratio": 1.3211021942237673,
+      "compression_ratio": 0.007436223978639136,
+      "truncation_rate": 1.0,
+      "avg_input_length": 36080.38
+    },
+    "phi2": {
+      "rouge1": 0.01793939393939394,
+      "rouge2": 0.0,
+      "rougeL": 0.01793939393939394,
+      "bert_score_p": 0.5901331305503845,
+      "bert_score_r": 0.6067257523536682,
+      "bert_score_f1": 0.5979013442993164,
+      "bleu": 0.0007877048111377216,
+      "length_ratio": 1.3628598808821217,
+      "compression_ratio": 0.007709624142801197,
+      "truncation_rate": 1.0,
+      "avg_input_length": 36080.38
+    }
+  },
+  "ranking": {
+    "rouge1": [
+      "baseline_truncate",
+      "phi2"
+    ],
+    "rouge2": [
+      "baseline_truncate",
+      "phi2"
+    ],
+    "rougeL": [
+      "baseline_truncate",
+      "phi2"
+    ],
+    "bert_score_f1": [
+      "baseline_truncate",
+      "phi2"
+    ]
+  }
+}

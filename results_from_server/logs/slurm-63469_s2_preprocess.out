@@ -1,0 +1,520 @@
+==============================================
+[INFO] === SCENARIO 2: PREPROCESS COMPARISON ===
+[INFO] job=63469
+[INFO] job_name=s2_preprocess
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 02:34:27 AM KST
+==============================================
+Tue Jan 20 02:34:27 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 30%   35C    P8              34W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[OK] Conda activated: /data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] torch=2.7.1+cu118
+[INFO] cuda=True
+[INFO] device=NVIDIA GeForce RTX 3090
+
+[INFO] 전처리 데이터 확인...
+[OK] v0 데이터 존재
+[OK] v1 데이터 존재
+[OK] v2 데이터 존재
+
+[INFO] === RUNNING SCENARIO 2 ===
+[INFO] Scenario: s2_preprocess_comparison
+[INFO] Timestamp: 20260120_023432
+[INFO] Output dir: outputs/s2_preprocess_comparison/20260120_023432
+============================================================
+[INFO] === NAMS Experiment Environment Info ===
+[INFO] timestamp=2026-01-20T02:34:32.382777
+[INFO] hostname=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] python_version=3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+[INFO] slurm_job_id=63469
+[INFO] slurm_job_name=s2_preprocess
+[INFO] slurm_partition=batch_ugrad
+[INFO] slurm_nodelist=aurora-g7
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+[INFO] torch_version=2.7.1+cu118
+[INFO] cuda_available=True
+[INFO] cuda_version=11.8
+[INFO] gpu_count=1
+[INFO] gpu_0_name=NVIDIA GeForce RTX 3090
+[INFO] gpu_0_memory=25.4GB
+============================================================
+
+[STEP 1] 시나리오 실행: s2_preprocess_comparison
+[INFO] step_start=2026-01-20T02:34:32.418384
+
+[STEP 2] Setup
+[INFO] step_start=2026-01-20T02:34:32.418401
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v0/processed_data.json
+[INFO] 로드된 문서 수: 1840
+[INFO] v0: 100 문서 로드
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v1/processed_data.json
+[INFO] 로드된 문서 수: 1840
+[INFO] v1: 100 문서 로드
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v2/processed_data.json
+[INFO] 로드된 문서 수: 2222
+[INFO] v2: 100 문서 로드
+[INFO] Summarizer initialized: gogamza/kobart-summarization
+[INFO] Device: cuda
+
+[STEP] 모델 로드: gogamza/kobart-summarization
+[INFO] step_start=2026-01-20T02:35:00.963183
+[TIMING] Tokenizer 로드 started at 2026-01-20T02:35:00.963203
+[TIMING] Tokenizer 로드 completed in 1.61 seconds
+[TIMING] Model 로드 started at 2026-01-20T02:35:02.568793
+[TIMING] Model 로드 completed in 1.39 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T02:35:03.960841
+[INFO] model=gogamza/kobart-summarization
+[INFO] device=cuda
+[INFO] params=123.9M
+[DONE] Setup
+[INFO] step_end=2026-01-20T02:35:03.960868
+
+[STEP 3] Experiment
+[INFO] step_start=2026-01-20T02:35:03.960877
+
+[STEP] 버전 v0 요약 생성
+[INFO] step_start=2026-01-20T02:35:03.960889
+[TIMING] v0 요약 started at 2026-01-20T02:35:03.960899
+[PROGRESS] v0 처리: 1/100 (1.0%)
+[PROGRESS] v0 처리: 2/100 (2.0%)
+[PROGRESS] v0 처리: 3/100 (3.0%)
+[PROGRESS] v0 처리: 4/100 (4.0%)
+[PROGRESS] v0 처리: 5/100 (5.0%)
+[PROGRESS] v0 처리: 6/100 (6.0%)
+[PROGRESS] v0 처리: 7/100 (7.0%)
+[PROGRESS] v0 처리: 8/100 (8.0%)
+[PROGRESS] v0 처리: 9/100 (9.0%)
+[PROGRESS] v0 처리: 10/100 (10.0%)
+[PROGRESS] v0 처리: 11/100 (11.0%)
+[PROGRESS] v0 처리: 12/100 (12.0%)
+[PROGRESS] v0 처리: 13/100 (13.0%)
+[PROGRESS] v0 처리: 14/100 (14.0%)
+[PROGRESS] v0 처리: 15/100 (15.0%)
+[PROGRESS] v0 처리: 16/100 (16.0%)
+[PROGRESS] v0 처리: 17/100 (17.0%)
+[PROGRESS] v0 처리: 18/100 (18.0%)
+[PROGRESS] v0 처리: 19/100 (19.0%)
+[PROGRESS] v0 처리: 20/100 (20.0%)
+[PROGRESS] v0 처리: 21/100 (21.0%)
+[PROGRESS] v0 처리: 22/100 (22.0%)
+[PROGRESS] v0 처리: 23/100 (23.0%)
+[PROGRESS] v0 처리: 24/100 (24.0%)
+[PROGRESS] v0 처리: 25/100 (25.0%)
+[PROGRESS] v0 처리: 26/100 (26.0%)
+[PROGRESS] v0 처리: 27/100 (27.0%)
+[PROGRESS] v0 처리: 28/100 (28.0%)
+[PROGRESS] v0 처리: 29/100 (29.0%)
+[PROGRESS] v0 처리: 30/100 (30.0%)
+[PROGRESS] v0 처리: 31/100 (31.0%)
+[PROGRESS] v0 처리: 32/100 (32.0%)
+[PROGRESS] v0 처리: 33/100 (33.0%)
+[PROGRESS] v0 처리: 34/100 (34.0%)
+[PROGRESS] v0 처리: 35/100 (35.0%)
+[PROGRESS] v0 처리: 36/100 (36.0%)
+[PROGRESS] v0 처리: 37/100 (37.0%)
+[PROGRESS] v0 처리: 38/100 (38.0%)
+[PROGRESS] v0 처리: 39/100 (39.0%)
+[PROGRESS] v0 처리: 40/100 (40.0%)
+[PROGRESS] v0 처리: 41/100 (41.0%)
+[PROGRESS] v0 처리: 42/100 (42.0%)
+[PROGRESS] v0 처리: 43/100 (43.0%)
+[PROGRESS] v0 처리: 44/100 (44.0%)
+[PROGRESS] v0 처리: 45/100 (45.0%)
+[PROGRESS] v0 처리: 46/100 (46.0%)
+[PROGRESS] v0 처리: 47/100 (47.0%)
+[PROGRESS] v0 처리: 48/100 (48.0%)
+[PROGRESS] v0 처리: 49/100 (49.0%)
+[PROGRESS] v0 처리: 50/100 (50.0%)
+[PROGRESS] v0 처리: 51/100 (51.0%)
+[PROGRESS] v0 처리: 52/100 (52.0%)
+[PROGRESS] v0 처리: 53/100 (53.0%)
+[PROGRESS] v0 처리: 54/100 (54.0%)
+[PROGRESS] v0 처리: 55/100 (55.0%)
+[PROGRESS] v0 처리: 56/100 (56.0%)
+[PROGRESS] v0 처리: 57/100 (57.0%)
+[PROGRESS] v0 처리: 58/100 (58.0%)
+[PROGRESS] v0 처리: 59/100 (59.0%)
+[PROGRESS] v0 처리: 60/100 (60.0%)
+[PROGRESS] v0 처리: 61/100 (61.0%)
+[PROGRESS] v0 처리: 62/100 (62.0%)
+[PROGRESS] v0 처리: 63/100 (63.0%)
+[PROGRESS] v0 처리: 64/100 (64.0%)
+[PROGRESS] v0 처리: 65/100 (65.0%)
+[PROGRESS] v0 처리: 66/100 (66.0%)
+[PROGRESS] v0 처리: 67/100 (67.0%)
+[PROGRESS] v0 처리: 68/100 (68.0%)
+[PROGRESS] v0 처리: 69/100 (69.0%)
+[PROGRESS] v0 처리: 70/100 (70.0%)
+[PROGRESS] v0 처리: 71/100 (71.0%)
+[PROGRESS] v0 처리: 72/100 (72.0%)
+[PROGRESS] v0 처리: 73/100 (73.0%)
+[PROGRESS] v0 처리: 74/100 (74.0%)
+[PROGRESS] v0 처리: 75/100 (75.0%)
+[PROGRESS] v0 처리: 76/100 (76.0%)
+[PROGRESS] v0 처리: 77/100 (77.0%)
+[PROGRESS] v0 처리: 78/100 (78.0%)
+[PROGRESS] v0 처리: 79/100 (79.0%)
+[PROGRESS] v0 처리: 80/100 (80.0%)
+[PROGRESS] v0 처리: 81/100 (81.0%)
+[PROGRESS] v0 처리: 82/100 (82.0%)
+[PROGRESS] v0 처리: 83/100 (83.0%)
+[PROGRESS] v0 처리: 84/100 (84.0%)
+[PROGRESS] v0 처리: 85/100 (85.0%)
+[PROGRESS] v0 처리: 86/100 (86.0%)
+[PROGRESS] v0 처리: 87/100 (87.0%)
+[PROGRESS] v0 처리: 88/100 (88.0%)
+[PROGRESS] v0 처리: 89/100 (89.0%)
+[PROGRESS] v0 처리: 90/100 (90.0%)
+[PROGRESS] v0 처리: 91/100 (91.0%)
+[PROGRESS] v0 처리: 92/100 (92.0%)
+[PROGRESS] v0 처리: 93/100 (93.0%)
+[PROGRESS] v0 처리: 94/100 (94.0%)
+[PROGRESS] v0 처리: 95/100 (95.0%)
+[PROGRESS] v0 처리: 96/100 (96.0%)
+[PROGRESS] v0 처리: 97/100 (97.0%)
+[PROGRESS] v0 처리: 98/100 (98.0%)
+[PROGRESS] v0 처리: 99/100 (99.0%)
+[PROGRESS] v0 처리: 100/100 (100.0%)
+[TIMING] v0 요약 completed in 153.14 seconds
+
+[STEP] 버전 v1 요약 생성
+[INFO] step_start=2026-01-20T02:37:37.111822
+[TIMING] v1 요약 started at 2026-01-20T02:37:37.111848
+[PROGRESS] v1 처리: 1/100 (1.0%)
+[PROGRESS] v1 처리: 2/100 (2.0%)
+[PROGRESS] v1 처리: 3/100 (3.0%)
+[PROGRESS] v1 처리: 4/100 (4.0%)
+[PROGRESS] v1 처리: 5/100 (5.0%)
+[PROGRESS] v1 처리: 6/100 (6.0%)
+[PROGRESS] v1 처리: 7/100 (7.0%)
+[PROGRESS] v1 처리: 8/100 (8.0%)
+[PROGRESS] v1 처리: 9/100 (9.0%)
+[PROGRESS] v1 처리: 10/100 (10.0%)
+[PROGRESS] v1 처리: 11/100 (11.0%)
+[PROGRESS] v1 처리: 12/100 (12.0%)
+[PROGRESS] v1 처리: 13/100 (13.0%)
+[PROGRESS] v1 처리: 14/100 (14.0%)
+[PROGRESS] v1 처리: 15/100 (15.0%)
+[PROGRESS] v1 처리: 16/100 (16.0%)
+[PROGRESS] v1 처리: 17/100 (17.0%)
+[PROGRESS] v1 처리: 18/100 (18.0%)
+[PROGRESS] v1 처리: 19/100 (19.0%)
+[PROGRESS] v1 처리: 20/100 (20.0%)
+[PROGRESS] v1 처리: 21/100 (21.0%)
+[PROGRESS] v1 처리: 22/100 (22.0%)
+[PROGRESS] v1 처리: 23/100 (23.0%)
+[PROGRESS] v1 처리: 24/100 (24.0%)
+[PROGRESS] v1 처리: 25/100 (25.0%)
+[PROGRESS] v1 처리: 26/100 (26.0%)
+[PROGRESS] v1 처리: 27/100 (27.0%)
+[PROGRESS] v1 처리: 28/100 (28.0%)
+[PROGRESS] v1 처리: 29/100 (29.0%)
+[PROGRESS] v1 처리: 30/100 (30.0%)
+[PROGRESS] v1 처리: 31/100 (31.0%)
+[PROGRESS] v1 처리: 32/100 (32.0%)
+[PROGRESS] v1 처리: 33/100 (33.0%)
+[PROGRESS] v1 처리: 34/100 (34.0%)
+[PROGRESS] v1 처리: 35/100 (35.0%)
+[PROGRESS] v1 처리: 36/100 (36.0%)
+[PROGRESS] v1 처리: 37/100 (37.0%)
+[PROGRESS] v1 처리: 38/100 (38.0%)
+[PROGRESS] v1 처리: 39/100 (39.0%)
+[PROGRESS] v1 처리: 40/100 (40.0%)
+[PROGRESS] v1 처리: 41/100 (41.0%)
+[PROGRESS] v1 처리: 42/100 (42.0%)
+[PROGRESS] v1 처리: 43/100 (43.0%)
+[PROGRESS] v1 처리: 44/100 (44.0%)
+[PROGRESS] v1 처리: 45/100 (45.0%)
+[PROGRESS] v1 처리: 46/100 (46.0%)
+[PROGRESS] v1 처리: 47/100 (47.0%)
+[PROGRESS] v1 처리: 48/100 (48.0%)
+[PROGRESS] v1 처리: 49/100 (49.0%)
+[PROGRESS] v1 처리: 50/100 (50.0%)
+[PROGRESS] v1 처리: 51/100 (51.0%)
+[PROGRESS] v1 처리: 52/100 (52.0%)
+[PROGRESS] v1 처리: 53/100 (53.0%)
+[PROGRESS] v1 처리: 54/100 (54.0%)
+[PROGRESS] v1 처리: 55/100 (55.0%)
+[PROGRESS] v1 처리: 56/100 (56.0%)
+[PROGRESS] v1 처리: 57/100 (57.0%)
+[PROGRESS] v1 처리: 58/100 (58.0%)
+[PROGRESS] v1 처리: 59/100 (59.0%)
+[PROGRESS] v1 처리: 60/100 (60.0%)
+[PROGRESS] v1 처리: 61/100 (61.0%)
+[PROGRESS] v1 처리: 62/100 (62.0%)
+[PROGRESS] v1 처리: 63/100 (63.0%)
+[PROGRESS] v1 처리: 64/100 (64.0%)
+[PROGRESS] v1 처리: 65/100 (65.0%)
+[PROGRESS] v1 처리: 66/100 (66.0%)
+[PROGRESS] v1 처리: 67/100 (67.0%)
+[PROGRESS] v1 처리: 68/100 (68.0%)
+[PROGRESS] v1 처리: 69/100 (69.0%)
+[PROGRESS] v1 처리: 70/100 (70.0%)
+[PROGRESS] v1 처리: 71/100 (71.0%)
+[PROGRESS] v1 처리: 72/100 (72.0%)
+[PROGRESS] v1 처리: 73/100 (73.0%)
+[PROGRESS] v1 처리: 74/100 (74.0%)
+[PROGRESS] v1 처리: 75/100 (75.0%)
+[PROGRESS] v1 처리: 76/100 (76.0%)
+[PROGRESS] v1 처리: 77/100 (77.0%)
+[PROGRESS] v1 처리: 78/100 (78.0%)
+[PROGRESS] v1 처리: 79/100 (79.0%)
+[PROGRESS] v1 처리: 80/100 (80.0%)
+[PROGRESS] v1 처리: 81/100 (81.0%)
+[PROGRESS] v1 처리: 82/100 (82.0%)
+[PROGRESS] v1 처리: 83/100 (83.0%)
+[PROGRESS] v1 처리: 84/100 (84.0%)
+[PROGRESS] v1 처리: 85/100 (85.0%)
+[PROGRESS] v1 처리: 86/100 (86.0%)
+[PROGRESS] v1 처리: 87/100 (87.0%)
+[PROGRESS] v1 처리: 88/100 (88.0%)
+[PROGRESS] v1 처리: 89/100 (89.0%)
+[PROGRESS] v1 처리: 90/100 (90.0%)
+[PROGRESS] v1 처리: 91/100 (91.0%)
+[PROGRESS] v1 처리: 92/100 (92.0%)
+[PROGRESS] v1 처리: 93/100 (93.0%)
+[PROGRESS] v1 처리: 94/100 (94.0%)
+[PROGRESS] v1 처리: 95/100 (95.0%)
+[PROGRESS] v1 처리: 96/100 (96.0%)
+[PROGRESS] v1 처리: 97/100 (97.0%)
+[PROGRESS] v1 처리: 98/100 (98.0%)
+[PROGRESS] v1 처리: 99/100 (99.0%)
+[PROGRESS] v1 처리: 100/100 (100.0%)
+[TIMING] v1 요약 completed in 155.64 seconds
+
+[STEP] 버전 v2 요약 생성
+[INFO] step_start=2026-01-20T02:40:12.753418
+[TIMING] v2 요약 started at 2026-01-20T02:40:12.753443
+[PROGRESS] v2 처리: 1/100 (1.0%)
+[PROGRESS] v2 처리: 2/100 (2.0%)
+[PROGRESS] v2 처리: 3/100 (3.0%)
+[PROGRESS] v2 처리: 4/100 (4.0%)
+[PROGRESS] v2 처리: 5/100 (5.0%)
+[PROGRESS] v2 처리: 6/100 (6.0%)
+[PROGRESS] v2 처리: 7/100 (7.0%)
+[PROGRESS] v2 처리: 8/100 (8.0%)
+[PROGRESS] v2 처리: 9/100 (9.0%)
+[PROGRESS] v2 처리: 10/100 (10.0%)
+[PROGRESS] v2 처리: 11/100 (11.0%)
+[PROGRESS] v2 처리: 12/100 (12.0%)
+[PROGRESS] v2 처리: 13/100 (13.0%)
+[PROGRESS] v2 처리: 14/100 (14.0%)
+[PROGRESS] v2 처리: 15/100 (15.0%)
+[PROGRESS] v2 처리: 16/100 (16.0%)
+[PROGRESS] v2 처리: 17/100 (17.0%)
+[PROGRESS] v2 처리: 18/100 (18.0%)
+[PROGRESS] v2 처리: 19/100 (19.0%)
+[PROGRESS] v2 처리: 20/100 (20.0%)
+[PROGRESS] v2 처리: 21/100 (21.0%)
+[PROGRESS] v2 처리: 22/100 (22.0%)
+[PROGRESS] v2 처리: 23/100 (23.0%)
+[PROGRESS] v2 처리: 24/100 (24.0%)
+[PROGRESS] v2 처리: 25/100 (25.0%)
+[PROGRESS] v2 처리: 26/100 (26.0%)
+[PROGRESS] v2 처리: 27/100 (27.0%)
+[PROGRESS] v2 처리: 28/100 (28.0%)
+[PROGRESS] v2 처리: 29/100 (29.0%)
+[PROGRESS] v2 처리: 30/100 (30.0%)
+[PROGRESS] v2 처리: 31/100 (31.0%)
+[PROGRESS] v2 처리: 32/100 (32.0%)
+[PROGRESS] v2 처리: 33/100 (33.0%)
+[PROGRESS] v2 처리: 34/100 (34.0%)
+[PROGRESS] v2 처리: 35/100 (35.0%)
+[PROGRESS] v2 처리: 36/100 (36.0%)
+[PROGRESS] v2 처리: 37/100 (37.0%)
+[PROGRESS] v2 처리: 38/100 (38.0%)
+[PROGRESS] v2 처리: 39/100 (39.0%)
+[PROGRESS] v2 처리: 40/100 (40.0%)
+[PROGRESS] v2 처리: 41/100 (41.0%)
+[PROGRESS] v2 처리: 42/100 (42.0%)
+[PROGRESS] v2 처리: 43/100 (43.0%)
+[PROGRESS] v2 처리: 44/100 (44.0%)
+[PROGRESS] v2 처리: 45/100 (45.0%)
+[PROGRESS] v2 처리: 46/100 (46.0%)
+[PROGRESS] v2 처리: 47/100 (47.0%)
+[PROGRESS] v2 처리: 48/100 (48.0%)
+[PROGRESS] v2 처리: 49/100 (49.0%)
+[PROGRESS] v2 처리: 50/100 (50.0%)
+[PROGRESS] v2 처리: 51/100 (51.0%)
+[PROGRESS] v2 처리: 52/100 (52.0%)
+[PROGRESS] v2 처리: 53/100 (53.0%)
+[PROGRESS] v2 처리: 54/100 (54.0%)
+[PROGRESS] v2 처리: 55/100 (55.0%)
+[PROGRESS] v2 처리: 56/100 (56.0%)
+[PROGRESS] v2 처리: 57/100 (57.0%)
+[PROGRESS] v2 처리: 58/100 (58.0%)
+[PROGRESS] v2 처리: 59/100 (59.0%)
+[PROGRESS] v2 처리: 60/100 (60.0%)
+[PROGRESS] v2 처리: 61/100 (61.0%)
+[PROGRESS] v2 처리: 62/100 (62.0%)
+[PROGRESS] v2 처리: 63/100 (63.0%)
+[PROGRESS] v2 처리: 64/100 (64.0%)
+[PROGRESS] v2 처리: 65/100 (65.0%)
+[PROGRESS] v2 처리: 66/100 (66.0%)
+[PROGRESS] v2 처리: 67/100 (67.0%)
+[PROGRESS] v2 처리: 68/100 (68.0%)
+[PROGRESS] v2 처리: 69/100 (69.0%)
+[PROGRESS] v2 처리: 70/100 (70.0%)
+[PROGRESS] v2 처리: 71/100 (71.0%)
+[PROGRESS] v2 처리: 72/100 (72.0%)
+[PROGRESS] v2 처리: 73/100 (73.0%)
+[PROGRESS] v2 처리: 74/100 (74.0%)
+[PROGRESS] v2 처리: 75/100 (75.0%)
+[PROGRESS] v2 처리: 76/100 (76.0%)
+[PROGRESS] v2 처리: 77/100 (77.0%)
+[PROGRESS] v2 처리: 78/100 (78.0%)
+[PROGRESS] v2 처리: 79/100 (79.0%)
+[PROGRESS] v2 처리: 80/100 (80.0%)
+[PROGRESS] v2 처리: 81/100 (81.0%)
+[PROGRESS] v2 처리: 82/100 (82.0%)
+[PROGRESS] v2 처리: 83/100 (83.0%)
+[PROGRESS] v2 처리: 84/100 (84.0%)
+[PROGRESS] v2 처리: 85/100 (85.0%)
+[PROGRESS] v2 처리: 86/100 (86.0%)
+[PROGRESS] v2 처리: 87/100 (87.0%)
+[PROGRESS] v2 처리: 88/100 (88.0%)
+[PROGRESS] v2 처리: 89/100 (89.0%)
+[PROGRESS] v2 처리: 90/100 (90.0%)
+[PROGRESS] v2 처리: 91/100 (91.0%)
+[PROGRESS] v2 처리: 92/100 (92.0%)
+[PROGRESS] v2 처리: 93/100 (93.0%)
+[PROGRESS] v2 처리: 94/100 (94.0%)
+[PROGRESS] v2 처리: 95/100 (95.0%)
+[PROGRESS] v2 처리: 96/100 (96.0%)
+[PROGRESS] v2 처리: 97/100 (97.0%)
+[PROGRESS] v2 처리: 98/100 (98.0%)
+[PROGRESS] v2 처리: 99/100 (99.0%)
+[PROGRESS] v2 처리: 100/100 (100.0%)
+[TIMING] v2 요약 completed in 101.02 seconds
+[DONE] Experiment
+[INFO] step_end=2026-01-20T02:41:53.803578
+
+[STEP 4] Evaluation
+[INFO] step_start=2026-01-20T02:41:53.803608
+
+[STEP] 버전 v0 평가
+[INFO] step_start=2026-01-20T02:41:53.803626
+[TIMING] ROUGE 계산 started at 2026-01-20T02:41:53.803654
+[TIMING] ROUGE 계산 completed in 0.34 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T02:41:54.144326
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 1.01 seconds, 99.39 sentences/sec
+[TIMING] BERTScore 계산 completed in 3.99 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T02:41:58.136934
+[TIMING] BLEU 계산 completed in 0.08 seconds
+
+[STATS] === v0 결과 ===
+[STATS] rouge1=0.1154
+[STATS] rouge2=0.0217
+[STATS] rougeL=0.1090
+[STATS] bert_score_p=0.6103
+[STATS] bert_score_r=0.6669
+[STATS] bert_score_f1=0.6363
+[STATS] bleu=0.0202
+[STATS] length_ratio=2.0354
+[STATS] compression_ratio=0.0087
+
+[STEP] 버전 v1 평가
+[INFO] step_start=2026-01-20T02:41:58.216275
+[TIMING] ROUGE 계산 started at 2026-01-20T02:41:58.216290
+[TIMING] ROUGE 계산 completed in 0.01 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T02:41:58.224987
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.95 seconds, 105.62 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.77 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T02:42:00.994183
+[TIMING] BLEU 계산 completed in 0.05 seconds
+
+[STATS] === v1 결과 ===
+[STATS] rouge1=0.1151
+[STATS] rouge2=0.0211
+[STATS] rougeL=0.1111
+[STATS] bert_score_p=0.6096
+[STATS] bert_score_r=0.6691
+[STATS] bert_score_f1=0.6371
+[STATS] bleu=0.0200
+[STATS] length_ratio=2.1050
+[STATS] compression_ratio=0.0090
+
+[STEP] 버전 v2 평가
+[INFO] step_start=2026-01-20T02:42:01.039936
+[TIMING] ROUGE 계산 started at 2026-01-20T02:42:01.039952
+[TIMING] ROUGE 계산 completed in 0.01 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T02:42:01.046374
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.69 seconds, 145.25 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.49 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T02:42:03.540039
+[TIMING] BLEU 계산 completed in 0.04 seconds
+
+[STATS] === v2 결과 ===
+[STATS] rouge1=0.0879
+[STATS] rouge2=0.0193
+[STATS] rougeL=0.0834
+[STATS] bert_score_p=0.6478
+[STATS] bert_score_r=0.6605
+[STATS] bert_score_f1=0.6535
+[STATS] bleu=0.0240
+[STATS] length_ratio=1.4474
+[STATS] compression_ratio=0.1487
+[DONE] Evaluation
+[INFO] step_end=2026-01-20T02:42:03.577589
+[INFO] Results saved: outputs/s2_preprocess_comparison/20260120_023432/result.json
+
+[STATS] === 최종 결과 ===
+[STATS] comparison={'v0': {'rouge1': np.float64(0.1154257102878807), 'rouge2': np.float64(0.021700801665987833), 'rougeL': np.float64(0.10899497224877194), 'bert_score_p': 0.6103206872940063, 'bert_score_r': 0.6668756008148193, 'bert_score_f1': 0.636292040348053, 'bleu': 0.020155577936438508, 'length_ratio': np.float64(2.0353919557353914), 'compression_ratio': np.float64(0.008745189288560867)}, 'v1': {'rouge1': np.float64(0.11512046722164447), 'rouge2': np.float64(0.02111879496864017), 'rougeL': np.float64(0.1111038533481301), 'bert_score_p': 0.6096490621566772, 'bert_score_r': 0.669094443321228, 'bert_score_f1': 0.63706374168396, 'bleu': 0.019965802760480607, 'length_ratio': np.float64(2.105038067870321), 'compression_ratio': np.float64(0.00904747411165335)}, 'v2': {'rouge1': np.float64(0.08788861576533005), 'rouge2': np.float64(0.019253181738896025), 'rougeL': np.float64(0.0833529553473167), 'bert_score_p': 0.6477658748626709, 'bert_score_r': 0.6605320572853088, 'bert_score_f1': 0.6535270810127258, 'bleu': 0.02400921766260446, 'length_ratio': np.float64(1.4474063496658212), 'compression_ratio': np.float64(0.148694101024582)}}
+[STATS] ranking={'rouge1': ['v0', 'v1', 'v2'], 'rouge2': ['v0', 'v1', 'v2'], 'rougeL': ['v1', 'v0', 'v2'], 'bert_score_f1': ['v2', 'v1', 'v0']}
+[STATS] improvement={'v1': {'rouge1': '-0.3%', 'rouge2': '-2.7%', 'rougeL': '+1.9%'}, 'v2': {'rouge1': '-23.9%', 'rouge2': '-11.3%', 'rougeL': '-23.5%'}}
+============================================================
+[INFO] === Execution Completed ===
+[INFO] end_timestamp=2026-01-20T02:42:03.604784
+============================================================
+
+[INFO] 실험 완료: success
+
+==============================================
+[INFO] === SCENARIO 2 COMPLETE ===
+[INFO] job=63469
+[INFO] end=Tue 20 Jan 2026 02:42:04 AM KST
+==============================================
+
+[INFO] 생성된 결과 파일:
+outputs/s2_preprocess_comparison/20260120_023432/metrics.json
+outputs/s2_preprocess_comparison/20260120_023432/predictions_v2.json
+outputs/s2_preprocess_comparison/20260120_023432/predictions_v0.json
+outputs/s2_preprocess_comparison/20260120_023432/result.json
+outputs/s2_preprocess_comparison/20260120_023432/predictions_v1.json

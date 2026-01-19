@@ -1,0 +1,100 @@
+==============================================
+[INFO] === SCENARIO 3: LONG-CONTEXT MODELS ===
+[INFO] job=63474
+[INFO] job_name=s3_longctx
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 03:58:46 AM KST
+==============================================
+Tue Jan 20 03:58:46 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 77%   57C    P0             146W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[OK] Conda activated: /data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] torch=2.7.1+cu118
+[INFO] cuda=True
+[INFO] device=NVIDIA GeForce RTX 3090
+[INFO] gpu_memory=25.4GB
+
+[INFO] === RUNNING SCENARIO 3 ===
+[INFO] 비교 모델: baseline_truncate, phi2
+[INFO] (longchat, yarn_mistral 추가하려면 --models 옵션 수정)
+[INFO] Scenario: s3_longcontext_models
+[INFO] Timestamp: 20260120_035850
+[INFO] Output dir: outputs/s3_longcontext_models/20260120_035850
+============================================================
+[INFO] === NAMS Experiment Environment Info ===
+[INFO] timestamp=2026-01-20T03:58:50.691903
+[INFO] hostname=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] python_version=3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+[INFO] slurm_job_id=63474
+[INFO] slurm_job_name=s3_longctx
+[INFO] slurm_partition=batch_ugrad
+[INFO] slurm_nodelist=aurora-g7
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+[INFO] torch_version=2.7.1+cu118
+[INFO] cuda_available=True
+[INFO] cuda_version=11.8
+[INFO] gpu_count=1
+[INFO] gpu_0_name=NVIDIA GeForce RTX 3090
+[INFO] gpu_0_memory=25.4GB
+============================================================
+
+[STEP 1] 시나리오 실행: s3_longcontext_models
+[INFO] step_start=2026-01-20T03:58:50.727662
+
+[STEP 2] Setup
+[INFO] step_start=2026-01-20T03:58:50.727679
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v2/processed_data.json
+[INFO] 로드된 문서 수: 2222
+[INFO] 긴 문서 필터링: 2222 -> 1963
+
+[STEP] 모델 로드: baseline_truncate
+[INFO] step_start=2026-01-20T03:58:58.617772
+[ERROR] 시나리오 실행 실패
+[ERROR] exception_type=TypeError
+[ERROR] exception_msg=Seq2SeqSummarizer.__init__() got an unexpected keyword argument 'load_in_4bit'
+[ERROR] timestamp=2026-01-20T03:58:58.617850
+[INFO] Results saved: outputs/s3_longcontext_models/20260120_035850/result.json
+
+[STATS] === 최종 결과 ===
+============================================================
+[INFO] === Execution Completed ===
+[INFO] end_timestamp=2026-01-20T03:58:59.096397
+============================================================
+
+[INFO] 실험 완료: failed
+
+==============================================
+[INFO] === SCENARIO 3 COMPLETE ===
+[INFO] job=63474
+[INFO] end=Tue 20 Jan 2026 03:58:59 AM KST
+==============================================
+
+[INFO] 생성된 결과 파일:
+outputs/s3_longcontext_models/20260120_035850/metrics.json
+outputs/s3_longcontext_models/20260120_035850/result.json

@@ -1,0 +1,57 @@
+==============================================
+[INFO] === GPU DEBUG TEST ===
+[INFO] job=63465
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] start=Tue 20 Jan 2026 02:10:19 AM KST
+==============================================
+
+[INFO] === GPU INFO ===
+Tue Jan 20 02:10:19 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 30%   33C    P8              34W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] === ENVIRONMENT ===
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+
+[INFO] === CONDA ===
+[WARN] Conda env 'nams' not found
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] python version=Python 3.12.7
+
+[INFO] === PYTORCH TEST ===
+[INFO] torch version: 2.9.1+cu128
+[INFO] CUDA available: True
+[INFO] CUDA version: 12.8
+[INFO] Device count: 1
+[INFO] Device name: NVIDIA GeForce RTX 3090
+[INFO] Device memory: 25.4 GB
+[OK] GPU computation test passed
+
+[INFO] === HUGGINGFACE TEST ===
+[INFO] HF_HOME: /data/guswns0429/.cache/huggingface
+[OK] Transformers test passed
+[INFO] Vocab size: 119547
+
+==============================================
+[INFO] === GPU TEST COMPLETE ===
+[INFO] end=Tue 20 Jan 2026 02:10:35 AM KST
+==============================================

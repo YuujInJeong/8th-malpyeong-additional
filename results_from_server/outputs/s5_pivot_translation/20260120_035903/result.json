@@ -1,0 +1,45 @@
+{
+  "scenario_name": "s5_pivot_translation",
+  "timestamp": "20260120_035903",
+  "config": {
+    "scenario_name": "s5_pivot_translation",
+    "description": "한→영→한 피벗 요약 실험",
+    "data_version": "v2",
+    "max_samples": 10,
+    "output_dir": "outputs",
+    "seed": 42
+  },
+  "metrics": {
+    "direct": {
+      "rouge1": 0.04104166666666667,
+      "rouge2": 0.0,
+      "rougeL": 0.04104166666666667,
+      "bert_score_p": 0.5758649110794067,
+      "bert_score_r": 0.6054274439811707,
+      "bert_score_f1": 0.5893896818161011,
+      "bleu": 0.0010396404079027197,
+      "length_ratio": 1.2861685807547703,
+      "compression_ratio": 0.0
+    },
+    "pivot": {
+      "rouge1": 0.06046620046620047,
+      "rouge2": 0.0,
+      "rougeL": 0.06046620046620047,
+      "bert_score_p": 0.6178148984909058,
+      "bert_score_r": 0.6151938438415527,
+      "bert_score_f1": 0.6154004335403442,
+      "bleu": 0.00029577401366463,
+      "length_ratio": 4.307460919016441,
+      "compression_ratio": 0.0
+    },
+    "comparison": {
+      "rouge1_diff": 0.0194245337995338,
+      "rouge2_diff": 0.0,
+      "rougeL_diff": 0.0194245337995338,
+      "better_method": "pivot"
+    }
+  },
+  "duration_seconds": 579.338189,
+  "status": "success",
+  "error_message": null
+}

@@ -1,0 +1,515 @@
+==============================================
+[INFO] === SCENARIO 4: PROMPT COMPARISON ===
+[INFO] job=63470
+[INFO] job_name=s4_prompt
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 02:44:56 AM KST
+==============================================
+Tue Jan 20 02:44:56 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 30%   35C    P8              33W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[OK] Conda activated: /data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] torch=2.7.1+cu118
+[INFO] cuda=True
+[INFO] device=NVIDIA GeForce RTX 3090
+
+[INFO] === RUNNING SCENARIO 4 ===
+[INFO] 모델: phi2
+[INFO] 프롬프트: simple, structured, extractive_guide
+[INFO] Scenario: s4_prompt_comparison
+[INFO] Timestamp: 20260120_024500
+[INFO] Output dir: outputs/s4_prompt_comparison/20260120_024500
+============================================================
+[INFO] === NAMS Experiment Environment Info ===
+[INFO] timestamp=2026-01-20T02:45:00.922386
+[INFO] hostname=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] python_version=3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+[INFO] slurm_job_id=63470
+[INFO] slurm_job_name=s4_prompt
+[INFO] slurm_partition=batch_ugrad
+[INFO] slurm_nodelist=aurora-g7
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+[INFO] torch_version=2.7.1+cu118
+[INFO] cuda_available=True
+[INFO] cuda_version=11.8
+[INFO] gpu_count=1
+[INFO] gpu_0_name=NVIDIA GeForce RTX 3090
+[INFO] gpu_0_memory=25.4GB
+============================================================
+
+[STEP 1] 시나리오 실행: s4_prompt_comparison
+[INFO] step_start=2026-01-20T02:45:00.958826
+
+[STEP 2] Setup
+[INFO] step_start=2026-01-20T02:45:00.958841
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v2/processed_data.json
+[INFO] 로드된 문서 수: 2222
+[INFO] 데이터 로드: 100 문서
+
+[STEP] 모델 로드: phi2
+[INFO] step_start=2026-01-20T02:45:09.094512
+[INFO] Summarizer initialized: microsoft/phi-2
+[INFO] Device: cuda
+
+[STEP] 모델 로드: microsoft/phi-2
+[INFO] step_start=2026-01-20T02:45:14.697519
+[TIMING] Tokenizer 로드 started at 2026-01-20T02:45:14.697540
+[TIMING] Tokenizer 로드 completed in 3.15 seconds
+[TIMING] Model 로드 started at 2026-01-20T02:45:17.845966
+[TIMING] Model 로드 completed in 496.39 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T02:53:34.237872
+[INFO] model=microsoft/phi-2
+[INFO] device=cuda
+[INFO] quantization=none
+[DONE] Setup
+[INFO] step_end=2026-01-20T02:53:34.237943
+
+[STEP 3] Experiment
+[INFO] step_start=2026-01-20T02:53:34.237963
+
+[STEP] 조합 phi2_simple 요약 생성
+[INFO] step_start=2026-01-20T02:53:34.237987
+[TIMING] phi2_simple 요약 started at 2026-01-20T02:53:34.238011
+[PROGRESS] phi2_simple: 1/100 (1.0%)
+[PROGRESS] phi2_simple: 2/100 (2.0%)
+[PROGRESS] phi2_simple: 3/100 (3.0%)
+[PROGRESS] phi2_simple: 4/100 (4.0%)
+[PROGRESS] phi2_simple: 5/100 (5.0%)
+[PROGRESS] phi2_simple: 6/100 (6.0%)
+[PROGRESS] phi2_simple: 7/100 (7.0%)
+[PROGRESS] phi2_simple: 8/100 (8.0%)
+[PROGRESS] phi2_simple: 9/100 (9.0%)
+[PROGRESS] phi2_simple: 10/100 (10.0%)
+[PROGRESS] phi2_simple: 11/100 (11.0%)
+[PROGRESS] phi2_simple: 12/100 (12.0%)
+[PROGRESS] phi2_simple: 13/100 (13.0%)
+[PROGRESS] phi2_simple: 14/100 (14.0%)
+[PROGRESS] phi2_simple: 15/100 (15.0%)
+[PROGRESS] phi2_simple: 16/100 (16.0%)
+[PROGRESS] phi2_simple: 17/100 (17.0%)
+[PROGRESS] phi2_simple: 18/100 (18.0%)
+[PROGRESS] phi2_simple: 19/100 (19.0%)
+[PROGRESS] phi2_simple: 20/100 (20.0%)
+[PROGRESS] phi2_simple: 21/100 (21.0%)
+[PROGRESS] phi2_simple: 22/100 (22.0%)
+[PROGRESS] phi2_simple: 23/100 (23.0%)
+[PROGRESS] phi2_simple: 24/100 (24.0%)
+[PROGRESS] phi2_simple: 25/100 (25.0%)
+[PROGRESS] phi2_simple: 26/100 (26.0%)
+[PROGRESS] phi2_simple: 27/100 (27.0%)
+[PROGRESS] phi2_simple: 28/100 (28.0%)
+[PROGRESS] phi2_simple: 29/100 (29.0%)
+[PROGRESS] phi2_simple: 30/100 (30.0%)
+[PROGRESS] phi2_simple: 31/100 (31.0%)
+[PROGRESS] phi2_simple: 32/100 (32.0%)
+[PROGRESS] phi2_simple: 33/100 (33.0%)
+[PROGRESS] phi2_simple: 34/100 (34.0%)
+[PROGRESS] phi2_simple: 35/100 (35.0%)
+[PROGRESS] phi2_simple: 36/100 (36.0%)
+[PROGRESS] phi2_simple: 37/100 (37.0%)
+[PROGRESS] phi2_simple: 38/100 (38.0%)
+[PROGRESS] phi2_simple: 39/100 (39.0%)
+[PROGRESS] phi2_simple: 40/100 (40.0%)
+[PROGRESS] phi2_simple: 41/100 (41.0%)
+[PROGRESS] phi2_simple: 42/100 (42.0%)
+[PROGRESS] phi2_simple: 43/100 (43.0%)
+[PROGRESS] phi2_simple: 44/100 (44.0%)
+[PROGRESS] phi2_simple: 45/100 (45.0%)
+[PROGRESS] phi2_simple: 46/100 (46.0%)
+[PROGRESS] phi2_simple: 47/100 (47.0%)
+[PROGRESS] phi2_simple: 48/100 (48.0%)
+[PROGRESS] phi2_simple: 49/100 (49.0%)
+[PROGRESS] phi2_simple: 50/100 (50.0%)
+[PROGRESS] phi2_simple: 51/100 (51.0%)
+[PROGRESS] phi2_simple: 52/100 (52.0%)
+[PROGRESS] phi2_simple: 53/100 (53.0%)
+[PROGRESS] phi2_simple: 54/100 (54.0%)
+[PROGRESS] phi2_simple: 55/100 (55.0%)
+[PROGRESS] phi2_simple: 56/100 (56.0%)
+[PROGRESS] phi2_simple: 57/100 (57.0%)
+[PROGRESS] phi2_simple: 58/100 (58.0%)
+[PROGRESS] phi2_simple: 59/100 (59.0%)
+[PROGRESS] phi2_simple: 60/100 (60.0%)
+[PROGRESS] phi2_simple: 61/100 (61.0%)
+[PROGRESS] phi2_simple: 62/100 (62.0%)
+[PROGRESS] phi2_simple: 63/100 (63.0%)
+[PROGRESS] phi2_simple: 64/100 (64.0%)
+[PROGRESS] phi2_simple: 65/100 (65.0%)
+[PROGRESS] phi2_simple: 66/100 (66.0%)
+[PROGRESS] phi2_simple: 67/100 (67.0%)
+[PROGRESS] phi2_simple: 68/100 (68.0%)
+[PROGRESS] phi2_simple: 69/100 (69.0%)
+[PROGRESS] phi2_simple: 70/100 (70.0%)
+[PROGRESS] phi2_simple: 71/100 (71.0%)
+[PROGRESS] phi2_simple: 72/100 (72.0%)
+[PROGRESS] phi2_simple: 73/100 (73.0%)
+[PROGRESS] phi2_simple: 74/100 (74.0%)
+[PROGRESS] phi2_simple: 75/100 (75.0%)
+[PROGRESS] phi2_simple: 76/100 (76.0%)
+[PROGRESS] phi2_simple: 77/100 (77.0%)
+[PROGRESS] phi2_simple: 78/100 (78.0%)
+[PROGRESS] phi2_simple: 79/100 (79.0%)
+[PROGRESS] phi2_simple: 80/100 (80.0%)
+[PROGRESS] phi2_simple: 81/100 (81.0%)
+[PROGRESS] phi2_simple: 82/100 (82.0%)
+[PROGRESS] phi2_simple: 83/100 (83.0%)
+[PROGRESS] phi2_simple: 84/100 (84.0%)
+[PROGRESS] phi2_simple: 85/100 (85.0%)
+[PROGRESS] phi2_simple: 86/100 (86.0%)
+[PROGRESS] phi2_simple: 87/100 (87.0%)
+[PROGRESS] phi2_simple: 88/100 (88.0%)
+[PROGRESS] phi2_simple: 89/100 (89.0%)
+[PROGRESS] phi2_simple: 90/100 (90.0%)
+[PROGRESS] phi2_simple: 91/100 (91.0%)
+[PROGRESS] phi2_simple: 92/100 (92.0%)
+[PROGRESS] phi2_simple: 93/100 (93.0%)
+[PROGRESS] phi2_simple: 94/100 (94.0%)
+[PROGRESS] phi2_simple: 95/100 (95.0%)
+[PROGRESS] phi2_simple: 96/100 (96.0%)
+[PROGRESS] phi2_simple: 97/100 (97.0%)
+[PROGRESS] phi2_simple: 98/100 (98.0%)
+[PROGRESS] phi2_simple: 99/100 (99.0%)
+[PROGRESS] phi2_simple: 100/100 (100.0%)
+[TIMING] phi2_simple 요약 completed in 1302.44 seconds
+
+[STEP] 조합 phi2_structured 요약 생성
+[INFO] step_start=2026-01-20T03:15:16.716392
+[TIMING] phi2_structured 요약 started at 2026-01-20T03:15:16.716440
+[PROGRESS] phi2_structured: 1/100 (1.0%)
+[PROGRESS] phi2_structured: 2/100 (2.0%)
+[PROGRESS] phi2_structured: 3/100 (3.0%)
+[PROGRESS] phi2_structured: 4/100 (4.0%)
+[PROGRESS] phi2_structured: 5/100 (5.0%)
+[PROGRESS] phi2_structured: 6/100 (6.0%)
+[PROGRESS] phi2_structured: 7/100 (7.0%)
+[PROGRESS] phi2_structured: 8/100 (8.0%)
+[PROGRESS] phi2_structured: 9/100 (9.0%)
+[PROGRESS] phi2_structured: 10/100 (10.0%)
+[PROGRESS] phi2_structured: 11/100 (11.0%)
+[PROGRESS] phi2_structured: 12/100 (12.0%)
+[PROGRESS] phi2_structured: 13/100 (13.0%)
+[PROGRESS] phi2_structured: 14/100 (14.0%)
+[PROGRESS] phi2_structured: 15/100 (15.0%)
+[PROGRESS] phi2_structured: 16/100 (16.0%)
+[PROGRESS] phi2_structured: 17/100 (17.0%)
+[PROGRESS] phi2_structured: 18/100 (18.0%)
+[PROGRESS] phi2_structured: 19/100 (19.0%)
+[PROGRESS] phi2_structured: 20/100 (20.0%)
+[PROGRESS] phi2_structured: 21/100 (21.0%)
+[PROGRESS] phi2_structured: 22/100 (22.0%)
+[PROGRESS] phi2_structured: 23/100 (23.0%)
+[PROGRESS] phi2_structured: 24/100 (24.0%)
+[PROGRESS] phi2_structured: 25/100 (25.0%)
+[PROGRESS] phi2_structured: 26/100 (26.0%)
+[PROGRESS] phi2_structured: 27/100 (27.0%)
+[PROGRESS] phi2_structured: 28/100 (28.0%)
+[PROGRESS] phi2_structured: 29/100 (29.0%)
+[PROGRESS] phi2_structured: 30/100 (30.0%)
+[PROGRESS] phi2_structured: 31/100 (31.0%)
+[PROGRESS] phi2_structured: 32/100 (32.0%)
+[PROGRESS] phi2_structured: 33/100 (33.0%)
+[PROGRESS] phi2_structured: 34/100 (34.0%)
+[PROGRESS] phi2_structured: 35/100 (35.0%)
+[PROGRESS] phi2_structured: 36/100 (36.0%)
+[PROGRESS] phi2_structured: 37/100 (37.0%)
+[PROGRESS] phi2_structured: 38/100 (38.0%)
+[PROGRESS] phi2_structured: 39/100 (39.0%)
+[PROGRESS] phi2_structured: 40/100 (40.0%)
+[PROGRESS] phi2_structured: 41/100 (41.0%)
+[PROGRESS] phi2_structured: 42/100 (42.0%)
+[PROGRESS] phi2_structured: 43/100 (43.0%)
+[PROGRESS] phi2_structured: 44/100 (44.0%)
+[PROGRESS] phi2_structured: 45/100 (45.0%)
+[PROGRESS] phi2_structured: 46/100 (46.0%)
+[PROGRESS] phi2_structured: 47/100 (47.0%)
+[PROGRESS] phi2_structured: 48/100 (48.0%)
+[PROGRESS] phi2_structured: 49/100 (49.0%)
+[PROGRESS] phi2_structured: 50/100 (50.0%)
+[PROGRESS] phi2_structured: 51/100 (51.0%)
+[PROGRESS] phi2_structured: 52/100 (52.0%)
+[PROGRESS] phi2_structured: 53/100 (53.0%)
+[PROGRESS] phi2_structured: 54/100 (54.0%)
+[PROGRESS] phi2_structured: 55/100 (55.0%)
+[PROGRESS] phi2_structured: 56/100 (56.0%)
+[PROGRESS] phi2_structured: 57/100 (57.0%)
+[PROGRESS] phi2_structured: 58/100 (58.0%)
+[PROGRESS] phi2_structured: 59/100 (59.0%)
+[PROGRESS] phi2_structured: 60/100 (60.0%)
+[PROGRESS] phi2_structured: 61/100 (61.0%)
+[PROGRESS] phi2_structured: 62/100 (62.0%)
+[PROGRESS] phi2_structured: 63/100 (63.0%)
+[PROGRESS] phi2_structured: 64/100 (64.0%)
+[PROGRESS] phi2_structured: 65/100 (65.0%)
+[PROGRESS] phi2_structured: 66/100 (66.0%)
+[PROGRESS] phi2_structured: 67/100 (67.0%)
+[PROGRESS] phi2_structured: 68/100 (68.0%)
+[PROGRESS] phi2_structured: 69/100 (69.0%)
+[PROGRESS] phi2_structured: 70/100 (70.0%)
+[PROGRESS] phi2_structured: 71/100 (71.0%)
+[PROGRESS] phi2_structured: 72/100 (72.0%)
+[PROGRESS] phi2_structured: 73/100 (73.0%)
+[PROGRESS] phi2_structured: 74/100 (74.0%)
+[PROGRESS] phi2_structured: 75/100 (75.0%)
+[PROGRESS] phi2_structured: 76/100 (76.0%)
+[PROGRESS] phi2_structured: 77/100 (77.0%)
+[PROGRESS] phi2_structured: 78/100 (78.0%)
+[PROGRESS] phi2_structured: 79/100 (79.0%)
+[PROGRESS] phi2_structured: 80/100 (80.0%)
+[PROGRESS] phi2_structured: 81/100 (81.0%)
+[PROGRESS] phi2_structured: 82/100 (82.0%)
+[PROGRESS] phi2_structured: 83/100 (83.0%)
+[PROGRESS] phi2_structured: 84/100 (84.0%)
+[PROGRESS] phi2_structured: 85/100 (85.0%)
+[PROGRESS] phi2_structured: 86/100 (86.0%)
+[PROGRESS] phi2_structured: 87/100 (87.0%)
+[PROGRESS] phi2_structured: 88/100 (88.0%)
+[PROGRESS] phi2_structured: 89/100 (89.0%)
+[PROGRESS] phi2_structured: 90/100 (90.0%)
+[PROGRESS] phi2_structured: 91/100 (91.0%)
+[PROGRESS] phi2_structured: 92/100 (92.0%)
+[PROGRESS] phi2_structured: 93/100 (93.0%)
+[PROGRESS] phi2_structured: 94/100 (94.0%)
+[PROGRESS] phi2_structured: 95/100 (95.0%)
+[PROGRESS] phi2_structured: 96/100 (96.0%)
+[PROGRESS] phi2_structured: 97/100 (97.0%)
+[PROGRESS] phi2_structured: 98/100 (98.0%)
+[PROGRESS] phi2_structured: 99/100 (99.0%)
+[PROGRESS] phi2_structured: 100/100 (100.0%)
+[TIMING] phi2_structured 요약 completed in 1294.78 seconds
+
+[STEP] 조합 phi2_extractive_guide 요약 생성
+[INFO] step_start=2026-01-20T03:36:51.506428
+[TIMING] phi2_extractive_guide 요약 started at 2026-01-20T03:36:51.506456
+[PROGRESS] phi2_extractive_guide: 1/100 (1.0%)
+[PROGRESS] phi2_extractive_guide: 2/100 (2.0%)
+[PROGRESS] phi2_extractive_guide: 3/100 (3.0%)
+[PROGRESS] phi2_extractive_guide: 4/100 (4.0%)
+[PROGRESS] phi2_extractive_guide: 5/100 (5.0%)
+[PROGRESS] phi2_extractive_guide: 6/100 (6.0%)
+[PROGRESS] phi2_extractive_guide: 7/100 (7.0%)
+[PROGRESS] phi2_extractive_guide: 8/100 (8.0%)
+[PROGRESS] phi2_extractive_guide: 9/100 (9.0%)
+[PROGRESS] phi2_extractive_guide: 10/100 (10.0%)
+[PROGRESS] phi2_extractive_guide: 11/100 (11.0%)
+[PROGRESS] phi2_extractive_guide: 12/100 (12.0%)
+[PROGRESS] phi2_extractive_guide: 13/100 (13.0%)
+[PROGRESS] phi2_extractive_guide: 14/100 (14.0%)
+[PROGRESS] phi2_extractive_guide: 15/100 (15.0%)
+[PROGRESS] phi2_extractive_guide: 16/100 (16.0%)
+[PROGRESS] phi2_extractive_guide: 17/100 (17.0%)
+[PROGRESS] phi2_extractive_guide: 18/100 (18.0%)
+[PROGRESS] phi2_extractive_guide: 19/100 (19.0%)
+[PROGRESS] phi2_extractive_guide: 20/100 (20.0%)
+[PROGRESS] phi2_extractive_guide: 21/100 (21.0%)
+[PROGRESS] phi2_extractive_guide: 22/100 (22.0%)
+[PROGRESS] phi2_extractive_guide: 23/100 (23.0%)
+[PROGRESS] phi2_extractive_guide: 24/100 (24.0%)
+[PROGRESS] phi2_extractive_guide: 25/100 (25.0%)
+[PROGRESS] phi2_extractive_guide: 26/100 (26.0%)
+[PROGRESS] phi2_extractive_guide: 27/100 (27.0%)
+[PROGRESS] phi2_extractive_guide: 28/100 (28.0%)
+[PROGRESS] phi2_extractive_guide: 29/100 (29.0%)
+[PROGRESS] phi2_extractive_guide: 30/100 (30.0%)
+[PROGRESS] phi2_extractive_guide: 31/100 (31.0%)
+[PROGRESS] phi2_extractive_guide: 32/100 (32.0%)
+[PROGRESS] phi2_extractive_guide: 33/100 (33.0%)
+[PROGRESS] phi2_extractive_guide: 34/100 (34.0%)
+[PROGRESS] phi2_extractive_guide: 35/100 (35.0%)
+[PROGRESS] phi2_extractive_guide: 36/100 (36.0%)
+[PROGRESS] phi2_extractive_guide: 37/100 (37.0%)
+[PROGRESS] phi2_extractive_guide: 38/100 (38.0%)
+[PROGRESS] phi2_extractive_guide: 39/100 (39.0%)
+[PROGRESS] phi2_extractive_guide: 40/100 (40.0%)
+[PROGRESS] phi2_extractive_guide: 41/100 (41.0%)
+[PROGRESS] phi2_extractive_guide: 42/100 (42.0%)
+[PROGRESS] phi2_extractive_guide: 43/100 (43.0%)
+[PROGRESS] phi2_extractive_guide: 44/100 (44.0%)
+[PROGRESS] phi2_extractive_guide: 45/100 (45.0%)
+[PROGRESS] phi2_extractive_guide: 46/100 (46.0%)
+[PROGRESS] phi2_extractive_guide: 47/100 (47.0%)
+[PROGRESS] phi2_extractive_guide: 48/100 (48.0%)
+[PROGRESS] phi2_extractive_guide: 49/100 (49.0%)
+[PROGRESS] phi2_extractive_guide: 50/100 (50.0%)
+[PROGRESS] phi2_extractive_guide: 51/100 (51.0%)
+[PROGRESS] phi2_extractive_guide: 52/100 (52.0%)
+[PROGRESS] phi2_extractive_guide: 53/100 (53.0%)
+[PROGRESS] phi2_extractive_guide: 54/100 (54.0%)
+[PROGRESS] phi2_extractive_guide: 55/100 (55.0%)
+[PROGRESS] phi2_extractive_guide: 56/100 (56.0%)
+[PROGRESS] phi2_extractive_guide: 57/100 (57.0%)
+[PROGRESS] phi2_extractive_guide: 58/100 (58.0%)
+[PROGRESS] phi2_extractive_guide: 59/100 (59.0%)
+[PROGRESS] phi2_extractive_guide: 60/100 (60.0%)
+[PROGRESS] phi2_extractive_guide: 61/100 (61.0%)
+[PROGRESS] phi2_extractive_guide: 62/100 (62.0%)
+[PROGRESS] phi2_extractive_guide: 63/100 (63.0%)
+[PROGRESS] phi2_extractive_guide: 64/100 (64.0%)
+[PROGRESS] phi2_extractive_guide: 65/100 (65.0%)
+[PROGRESS] phi2_extractive_guide: 66/100 (66.0%)
+[PROGRESS] phi2_extractive_guide: 67/100 (67.0%)
+[PROGRESS] phi2_extractive_guide: 68/100 (68.0%)
+[PROGRESS] phi2_extractive_guide: 69/100 (69.0%)
+[PROGRESS] phi2_extractive_guide: 70/100 (70.0%)
+[PROGRESS] phi2_extractive_guide: 71/100 (71.0%)
+[PROGRESS] phi2_extractive_guide: 72/100 (72.0%)
+[PROGRESS] phi2_extractive_guide: 73/100 (73.0%)
+[PROGRESS] phi2_extractive_guide: 74/100 (74.0%)
+[PROGRESS] phi2_extractive_guide: 75/100 (75.0%)
+[PROGRESS] phi2_extractive_guide: 76/100 (76.0%)
+[PROGRESS] phi2_extractive_guide: 77/100 (77.0%)
+[PROGRESS] phi2_extractive_guide: 78/100 (78.0%)
+[PROGRESS] phi2_extractive_guide: 79/100 (79.0%)
+[PROGRESS] phi2_extractive_guide: 80/100 (80.0%)
+[PROGRESS] phi2_extractive_guide: 81/100 (81.0%)
+[PROGRESS] phi2_extractive_guide: 82/100 (82.0%)
+[PROGRESS] phi2_extractive_guide: 83/100 (83.0%)
+[PROGRESS] phi2_extractive_guide: 84/100 (84.0%)
+[PROGRESS] phi2_extractive_guide: 85/100 (85.0%)
+[PROGRESS] phi2_extractive_guide: 86/100 (86.0%)
+[PROGRESS] phi2_extractive_guide: 87/100 (87.0%)
+[PROGRESS] phi2_extractive_guide: 88/100 (88.0%)
+[PROGRESS] phi2_extractive_guide: 89/100 (89.0%)
+[PROGRESS] phi2_extractive_guide: 90/100 (90.0%)
+[PROGRESS] phi2_extractive_guide: 91/100 (91.0%)
+[PROGRESS] phi2_extractive_guide: 92/100 (92.0%)
+[PROGRESS] phi2_extractive_guide: 93/100 (93.0%)
+[PROGRESS] phi2_extractive_guide: 94/100 (94.0%)
+[PROGRESS] phi2_extractive_guide: 95/100 (95.0%)
+[PROGRESS] phi2_extractive_guide: 96/100 (96.0%)
+[PROGRESS] phi2_extractive_guide: 97/100 (97.0%)
+[PROGRESS] phi2_extractive_guide: 98/100 (98.0%)
+[PROGRESS] phi2_extractive_guide: 99/100 (99.0%)
+[PROGRESS] phi2_extractive_guide: 100/100 (100.0%)
+[TIMING] phi2_extractive_guide 요약 completed in 1303.50 seconds
+[DONE] Experiment
+[INFO] step_end=2026-01-20T03:58:35.032638
+
+[STEP 4] Evaluation
+[INFO] step_start=2026-01-20T03:58:35.032671
+
+[STEP] 조합 phi2_simple 평가
+[INFO] step_start=2026-01-20T03:58:35.032688
+[TIMING] ROUGE 계산 started at 2026-01-20T03:58:35.032730
+[TIMING] ROUGE 계산 completed in 0.34 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T03:58:35.370965
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.77 seconds, 130.17 sentences/sec
+[TIMING] BERTScore 계산 completed in 3.77 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T03:58:39.144904
+[TIMING] BLEU 계산 completed in 0.07 seconds
+
+[STATS] === phi2_simple 결과 ===
+[STATS] rouge1=0.0253
+[STATS] rouge2=0.0000
+[STATS] rougeL=0.0253
+[STATS] bert_score_p=0.5817
+[STATS] bert_score_r=0.5987
+[STATS] bert_score_f1=0.5896
+[STATS] bleu=0.0048
+[STATS] length_ratio=1.4183
+[STATS] compression_ratio=0.2280
+
+[STEP] 조합 phi2_structured 평가
+[INFO] step_start=2026-01-20T03:58:39.214744
+[TIMING] ROUGE 계산 started at 2026-01-20T03:58:39.214759
+[TIMING] ROUGE 계산 completed in 0.00 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T03:58:39.218572
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.72 seconds, 138.80 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.49 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T03:58:41.706629
+[TIMING] BLEU 계산 completed in 0.04 seconds
+
+[STATS] === phi2_structured 결과 ===
+[STATS] rouge1=0.0420
+[STATS] rouge2=0.0105
+[STATS] rougeL=0.0420
+[STATS] bert_score_p=0.5819
+[STATS] bert_score_r=0.6000
+[STATS] bert_score_f1=0.5903
+[STATS] bleu=0.0019
+[STATS] length_ratio=1.4224
+[STATS] compression_ratio=0.2347
+
+[STEP] 조합 phi2_extractive_guide 평가
+[INFO] step_start=2026-01-20T03:58:41.745101
+[TIMING] ROUGE 계산 started at 2026-01-20T03:58:41.745118
+[TIMING] ROUGE 계산 completed in 0.00 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T03:58:41.748866
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.72 seconds, 139.62 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.49 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T03:58:44.236820
+[TIMING] BLEU 계산 completed in 0.04 seconds
+
+[STATS] === phi2_extractive_guide 결과 ===
+[STATS] rouge1=0.0385
+[STATS] rouge2=0.0025
+[STATS] rougeL=0.0385
+[STATS] bert_score_p=0.5824
+[STATS] bert_score_r=0.6025
+[STATS] bert_score_f1=0.5918
+[STATS] bleu=0.0008
+[STATS] length_ratio=1.4320
+[STATS] compression_ratio=0.2303
+[DONE] Evaluation
+[INFO] step_end=2026-01-20T03:58:44.275738
+[INFO] Results saved: outputs/s4_prompt_comparison/20260120_024500/result.json
+
+[STATS] === 최종 결과 ===
+[STATS] combinations={'phi2_simple': {'rouge1': np.float64(0.025275252525252524), 'rouge2': np.float64(0.0), 'rougeL': np.float64(0.025275252525252524), 'bert_score_p': 0.5817394852638245, 'bert_score_r': 0.5987236499786377, 'bert_score_f1': 0.5896388292312622, 'bleu': 0.004778875981757875, 'length_ratio': np.float64(1.4183054833008568), 'compression_ratio': np.float64(0.22800251310500572)}, 'phi2_structured': {'rouge1': np.float64(0.04196306471306471), 'rouge2': np.float64(0.0105), 'rougeL': np.float64(0.04196306471306471), 'bert_score_p': 0.5818943977355957, 'bert_score_r': 0.5999950170516968, 'bert_score_f1': 0.5903456807136536, 'bleu': 0.001906621321551483, 'length_ratio': np.float64(1.4224390689917203), 'compression_ratio': np.float64(0.23471718601706976)}, 'phi2_extractive_guide': {'rouge1': np.float64(0.0385), 'rouge2': np.float64(0.0025), 'rougeL': np.float64(0.0385), 'bert_score_p': 0.5823899507522583, 'bert_score_r': 0.6025485992431641, 'bert_score_f1': 0.5917657613754272, 'bleu': 0.0007754026316431367, 'length_ratio': np.float64(1.431951327518768), 'compression_ratio': np.float64(0.2303183524077528)}}
+[STATS] best={'rouge1': 'phi2_structured', 'rouge2': 'phi2_structured', 'rougeL': 'phi2_structured'}
+[STATS] by_model={'phi2': {'rouge1': np.float64(0.03524610574610574), 'rouge2': np.float64(0.004333333333333334), 'rougeL': np.float64(0.03524610574610574)}}
+[STATS] by_prompt={'simple': {'rouge1': np.float64(0.025275252525252524), 'rouge2': np.float64(0.0), 'rougeL': np.float64(0.025275252525252524)}, 'structured': {'rouge1': np.float64(0.04196306471306471), 'rouge2': np.float64(0.0105), 'rougeL': np.float64(0.04196306471306471)}, 'extractive_guide': {'rouge1': np.float64(0.0385), 'rouge2': np.float64(0.0025), 'rougeL': np.float64(0.0385)}}
+============================================================
+[INFO] === Execution Completed ===
+[INFO] end_timestamp=2026-01-20T03:58:44.277943
+============================================================
+
+[INFO] 실험 완료: success
+
+==============================================
+[INFO] === SCENARIO 4 COMPLETE ===
+[INFO] job=63470
+[INFO] end=Tue 20 Jan 2026 03:58:45 AM KST
+==============================================
+
+[INFO] 생성된 결과 파일:
+outputs/s4_prompt_comparison/20260120_024500/metrics.json
+outputs/s4_prompt_comparison/20260120_024500/predictions_phi2_simple.json
+outputs/s4_prompt_comparison/20260120_024500/result.json
+outputs/s4_prompt_comparison/20260120_024500/predictions_phi2_extractive_guide.json
+outputs/s4_prompt_comparison/20260120_024500/predictions_phi2_structured.json

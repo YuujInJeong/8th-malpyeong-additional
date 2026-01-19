@@ -1,0 +1,408 @@
+==============================================
+[INFO] === SCENARIO 6: MODEL SCALE COMPARISON ===
+[INFO] job=63476
+[INFO] job_name=s6_scale
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 04:08:44 AM KST
+==============================================
+Tue Jan 20 04:08:44 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 65%   56C    P0             149W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[OK] Conda activated: /data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] torch=2.7.1+cu118
+[INFO] cuda=True
+[INFO] device=NVIDIA GeForce RTX 3090
+[INFO] gpu_memory=25.4GB
+
+[INFO] === RUNNING SCENARIO 6 ===
+[INFO] 비교 규모: small (KoBART), mid_phi2 (Phi-2)
+[INFO] (large_mistral 추가하려면 --scales 옵션 수정)
+[INFO] Scenario: s6_model_scale
+[INFO] Timestamp: 20260120_040849
+[INFO] Output dir: outputs/s6_model_scale/20260120_040849
+============================================================
+[INFO] === NAMS Experiment Environment Info ===
+[INFO] timestamp=2026-01-20T04:08:49.504559
+[INFO] hostname=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] python_version=3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+[INFO] slurm_job_id=63476
+[INFO] slurm_job_name=s6_scale
+[INFO] slurm_partition=batch_ugrad
+[INFO] slurm_nodelist=aurora-g7
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+[INFO] torch_version=2.7.1+cu118
+[INFO] cuda_available=True
+[INFO] cuda_version=11.8
+[INFO] gpu_count=1
+[INFO] gpu_0_name=NVIDIA GeForce RTX 3090
+[INFO] gpu_0_memory=25.4GB
+============================================================
+
+[STEP 1] 시나리오 실행: s6_model_scale
+[INFO] step_start=2026-01-20T04:08:49.540928
+
+[STEP 2] Setup
+[INFO] step_start=2026-01-20T04:08:49.540943
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v2/processed_data.json
+[INFO] 로드된 문서 수: 2222
+[INFO] 데이터 로드: 100 문서
+
+[STEP] 모델 로드: small (124M)
+[INFO] step_start=2026-01-20T04:08:58.120865
+[INFO] Summarizer initialized: gogamza/kobart-summarization
+[INFO] Device: cuda
+
+[STEP] 모델 로드: gogamza/kobart-summarization
+[INFO] step_start=2026-01-20T04:09:03.591987
+[TIMING] Tokenizer 로드 started at 2026-01-20T04:09:03.592025
+[TIMING] Tokenizer 로드 completed in 2.88 seconds
+[TIMING] Model 로드 started at 2026-01-20T04:09:06.475573
+[TIMING] Model 로드 completed in 1.99 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T04:09:08.463221
+[INFO] model=gogamza/kobart-summarization
+[INFO] device=cuda
+[INFO] params=123.9M
+
+[STEP] 모델 로드: mid_phi2 (2.7B)
+[INFO] step_start=2026-01-20T04:09:08.463260
+[INFO] Summarizer initialized: microsoft/phi-2
+[INFO] Device: cuda
+
+[STEP] 모델 로드: microsoft/phi-2
+[INFO] step_start=2026-01-20T04:09:08.463409
+[TIMING] Tokenizer 로드 started at 2026-01-20T04:09:08.463418
+[TIMING] Tokenizer 로드 completed in 0.78 seconds
+[TIMING] Model 로드 started at 2026-01-20T04:09:09.247645
+[TIMING] Model 로드 completed in 2.41 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T04:09:11.658327
+[INFO] model=microsoft/phi-2
+[INFO] device=cuda
+[INFO] quantization=none
+[DONE] Setup
+[INFO] step_end=2026-01-20T04:09:11.658380
+
+[STEP 3] Experiment
+[INFO] step_start=2026-01-20T04:09:11.658396
+
+[STEP] 규모 small (124M) 요약 생성
+[INFO] step_start=2026-01-20T04:09:11.658415
+[TIMING] small 전체 요약 started at 2026-01-20T04:09:11.658430
+[PROGRESS] small: 1/100 (1.0%)
+[PROGRESS] small: 2/100 (2.0%)
+[PROGRESS] small: 3/100 (3.0%)
+[PROGRESS] small: 4/100 (4.0%)
+[PROGRESS] small: 5/100 (5.0%)
+[PROGRESS] small: 6/100 (6.0%)
+[PROGRESS] small: 7/100 (7.0%)
+[PROGRESS] small: 8/100 (8.0%)
+[PROGRESS] small: 9/100 (9.0%)
+[PROGRESS] small: 10/100 (10.0%)
+[PROGRESS] small: 11/100 (11.0%)
+[PROGRESS] small: 12/100 (12.0%)
+[PROGRESS] small: 13/100 (13.0%)
+[PROGRESS] small: 14/100 (14.0%)
+[PROGRESS] small: 15/100 (15.0%)
+[PROGRESS] small: 16/100 (16.0%)
+[PROGRESS] small: 17/100 (17.0%)
+[PROGRESS] small: 18/100 (18.0%)
+[PROGRESS] small: 19/100 (19.0%)
+[PROGRESS] small: 20/100 (20.0%)
+[PROGRESS] small: 21/100 (21.0%)
+[PROGRESS] small: 22/100 (22.0%)
+[PROGRESS] small: 23/100 (23.0%)
+[PROGRESS] small: 24/100 (24.0%)
+[PROGRESS] small: 25/100 (25.0%)
+[PROGRESS] small: 26/100 (26.0%)
+[PROGRESS] small: 27/100 (27.0%)
+[PROGRESS] small: 28/100 (28.0%)
+[PROGRESS] small: 29/100 (29.0%)
+[PROGRESS] small: 30/100 (30.0%)
+[PROGRESS] small: 31/100 (31.0%)
+[PROGRESS] small: 32/100 (32.0%)
+[PROGRESS] small: 33/100 (33.0%)
+[PROGRESS] small: 34/100 (34.0%)
+[PROGRESS] small: 35/100 (35.0%)
+[PROGRESS] small: 36/100 (36.0%)
+[PROGRESS] small: 37/100 (37.0%)
+[PROGRESS] small: 38/100 (38.0%)
+[PROGRESS] small: 39/100 (39.0%)
+[PROGRESS] small: 40/100 (40.0%)
+[PROGRESS] small: 41/100 (41.0%)
+[PROGRESS] small: 42/100 (42.0%)
+[PROGRESS] small: 43/100 (43.0%)
+[PROGRESS] small: 44/100 (44.0%)
+[PROGRESS] small: 45/100 (45.0%)
+[PROGRESS] small: 46/100 (46.0%)
+[PROGRESS] small: 47/100 (47.0%)
+[PROGRESS] small: 48/100 (48.0%)
+[PROGRESS] small: 49/100 (49.0%)
+[PROGRESS] small: 50/100 (50.0%)
+[PROGRESS] small: 51/100 (51.0%)
+[PROGRESS] small: 52/100 (52.0%)
+[PROGRESS] small: 53/100 (53.0%)
+[PROGRESS] small: 54/100 (54.0%)
+[PROGRESS] small: 55/100 (55.0%)
+[PROGRESS] small: 56/100 (56.0%)
+[PROGRESS] small: 57/100 (57.0%)
+[PROGRESS] small: 58/100 (58.0%)
+[PROGRESS] small: 59/100 (59.0%)
+[PROGRESS] small: 60/100 (60.0%)
+[PROGRESS] small: 61/100 (61.0%)
+[PROGRESS] small: 62/100 (62.0%)
+[PROGRESS] small: 63/100 (63.0%)
+[PROGRESS] small: 64/100 (64.0%)
+[PROGRESS] small: 65/100 (65.0%)
+[PROGRESS] small: 66/100 (66.0%)
+[PROGRESS] small: 67/100 (67.0%)
+[PROGRESS] small: 68/100 (68.0%)
+[PROGRESS] small: 69/100 (69.0%)
+[PROGRESS] small: 70/100 (70.0%)
+[PROGRESS] small: 71/100 (71.0%)
+[PROGRESS] small: 72/100 (72.0%)
+[PROGRESS] small: 73/100 (73.0%)
+[PROGRESS] small: 74/100 (74.0%)
+[PROGRESS] small: 75/100 (75.0%)
+[PROGRESS] small: 76/100 (76.0%)
+[PROGRESS] small: 77/100 (77.0%)
+[PROGRESS] small: 78/100 (78.0%)
+[PROGRESS] small: 79/100 (79.0%)
+[PROGRESS] small: 80/100 (80.0%)
+[PROGRESS] small: 81/100 (81.0%)
+[PROGRESS] small: 82/100 (82.0%)
+[PROGRESS] small: 83/100 (83.0%)
+[PROGRESS] small: 84/100 (84.0%)
+[PROGRESS] small: 85/100 (85.0%)
+[PROGRESS] small: 86/100 (86.0%)
+[PROGRESS] small: 87/100 (87.0%)
+[PROGRESS] small: 88/100 (88.0%)
+[PROGRESS] small: 89/100 (89.0%)
+[PROGRESS] small: 90/100 (90.0%)
+[PROGRESS] small: 91/100 (91.0%)
+[PROGRESS] small: 92/100 (92.0%)
+[PROGRESS] small: 93/100 (93.0%)
+[PROGRESS] small: 94/100 (94.0%)
+[PROGRESS] small: 95/100 (95.0%)
+[PROGRESS] small: 96/100 (96.0%)
+[PROGRESS] small: 97/100 (97.0%)
+[PROGRESS] small: 98/100 (98.0%)
+[PROGRESS] small: 99/100 (99.0%)
+[PROGRESS] small: 100/100 (100.0%)
+[TIMING] small 전체 요약 completed in 100.04 seconds
+
+[STEP] 규모 mid_phi2 (2.7B) 요약 생성
+[INFO] step_start=2026-01-20T04:10:51.714156
+[TIMING] mid_phi2 전체 요약 started at 2026-01-20T04:10:51.714191
+[PROGRESS] mid_phi2: 1/100 (1.0%)
+[PROGRESS] mid_phi2: 2/100 (2.0%)
+[PROGRESS] mid_phi2: 3/100 (3.0%)
+[PROGRESS] mid_phi2: 4/100 (4.0%)
+[PROGRESS] mid_phi2: 5/100 (5.0%)
+[PROGRESS] mid_phi2: 6/100 (6.0%)
+[PROGRESS] mid_phi2: 7/100 (7.0%)
+[PROGRESS] mid_phi2: 8/100 (8.0%)
+[PROGRESS] mid_phi2: 9/100 (9.0%)
+[PROGRESS] mid_phi2: 10/100 (10.0%)
+[PROGRESS] mid_phi2: 11/100 (11.0%)
+[PROGRESS] mid_phi2: 12/100 (12.0%)
+[PROGRESS] mid_phi2: 13/100 (13.0%)
+[PROGRESS] mid_phi2: 14/100 (14.0%)
+[PROGRESS] mid_phi2: 15/100 (15.0%)
+[PROGRESS] mid_phi2: 16/100 (16.0%)
+[PROGRESS] mid_phi2: 17/100 (17.0%)
+[PROGRESS] mid_phi2: 18/100 (18.0%)
+[PROGRESS] mid_phi2: 19/100 (19.0%)
+[PROGRESS] mid_phi2: 20/100 (20.0%)
+[PROGRESS] mid_phi2: 21/100 (21.0%)
+[PROGRESS] mid_phi2: 22/100 (22.0%)
+[PROGRESS] mid_phi2: 23/100 (23.0%)
+[PROGRESS] mid_phi2: 24/100 (24.0%)
+[PROGRESS] mid_phi2: 25/100 (25.0%)
+[PROGRESS] mid_phi2: 26/100 (26.0%)
+[PROGRESS] mid_phi2: 27/100 (27.0%)
+[PROGRESS] mid_phi2: 28/100 (28.0%)
+[PROGRESS] mid_phi2: 29/100 (29.0%)
+[PROGRESS] mid_phi2: 30/100 (30.0%)
+[PROGRESS] mid_phi2: 31/100 (31.0%)
+[PROGRESS] mid_phi2: 32/100 (32.0%)
+[PROGRESS] mid_phi2: 33/100 (33.0%)
+[PROGRESS] mid_phi2: 34/100 (34.0%)
+[PROGRESS] mid_phi2: 35/100 (35.0%)
+[PROGRESS] mid_phi2: 36/100 (36.0%)
+[PROGRESS] mid_phi2: 37/100 (37.0%)
+[PROGRESS] mid_phi2: 38/100 (38.0%)
+[PROGRESS] mid_phi2: 39/100 (39.0%)
+[PROGRESS] mid_phi2: 40/100 (40.0%)
+[PROGRESS] mid_phi2: 41/100 (41.0%)
+[PROGRESS] mid_phi2: 42/100 (42.0%)
+[PROGRESS] mid_phi2: 43/100 (43.0%)
+[PROGRESS] mid_phi2: 44/100 (44.0%)
+[PROGRESS] mid_phi2: 45/100 (45.0%)
+[PROGRESS] mid_phi2: 46/100 (46.0%)
+[PROGRESS] mid_phi2: 47/100 (47.0%)
+[PROGRESS] mid_phi2: 48/100 (48.0%)
+[PROGRESS] mid_phi2: 49/100 (49.0%)
+[PROGRESS] mid_phi2: 50/100 (50.0%)
+[PROGRESS] mid_phi2: 51/100 (51.0%)
+[PROGRESS] mid_phi2: 52/100 (52.0%)
+[PROGRESS] mid_phi2: 53/100 (53.0%)
+[PROGRESS] mid_phi2: 54/100 (54.0%)
+[PROGRESS] mid_phi2: 55/100 (55.0%)
+[PROGRESS] mid_phi2: 56/100 (56.0%)
+[PROGRESS] mid_phi2: 57/100 (57.0%)
+[PROGRESS] mid_phi2: 58/100 (58.0%)
+[PROGRESS] mid_phi2: 59/100 (59.0%)
+[PROGRESS] mid_phi2: 60/100 (60.0%)
+[PROGRESS] mid_phi2: 61/100 (61.0%)
+[PROGRESS] mid_phi2: 62/100 (62.0%)
+[PROGRESS] mid_phi2: 63/100 (63.0%)
+[PROGRESS] mid_phi2: 64/100 (64.0%)
+[PROGRESS] mid_phi2: 65/100 (65.0%)
+[PROGRESS] mid_phi2: 66/100 (66.0%)
+[PROGRESS] mid_phi2: 67/100 (67.0%)
+[PROGRESS] mid_phi2: 68/100 (68.0%)
+[PROGRESS] mid_phi2: 69/100 (69.0%)
+[PROGRESS] mid_phi2: 70/100 (70.0%)
+[PROGRESS] mid_phi2: 71/100 (71.0%)
+[PROGRESS] mid_phi2: 72/100 (72.0%)
+[PROGRESS] mid_phi2: 73/100 (73.0%)
+[PROGRESS] mid_phi2: 74/100 (74.0%)
+[PROGRESS] mid_phi2: 75/100 (75.0%)
+[PROGRESS] mid_phi2: 76/100 (76.0%)
+[PROGRESS] mid_phi2: 77/100 (77.0%)
+[PROGRESS] mid_phi2: 78/100 (78.0%)
+[PROGRESS] mid_phi2: 79/100 (79.0%)
+[PROGRESS] mid_phi2: 80/100 (80.0%)
+[PROGRESS] mid_phi2: 81/100 (81.0%)
+[PROGRESS] mid_phi2: 82/100 (82.0%)
+[PROGRESS] mid_phi2: 83/100 (83.0%)
+[PROGRESS] mid_phi2: 84/100 (84.0%)
+[PROGRESS] mid_phi2: 85/100 (85.0%)
+[PROGRESS] mid_phi2: 86/100 (86.0%)
+[PROGRESS] mid_phi2: 87/100 (87.0%)
+[PROGRESS] mid_phi2: 88/100 (88.0%)
+[PROGRESS] mid_phi2: 89/100 (89.0%)
+[PROGRESS] mid_phi2: 90/100 (90.0%)
+[PROGRESS] mid_phi2: 91/100 (91.0%)
+[PROGRESS] mid_phi2: 92/100 (92.0%)
+[PROGRESS] mid_phi2: 93/100 (93.0%)
+[PROGRESS] mid_phi2: 94/100 (94.0%)
+[PROGRESS] mid_phi2: 95/100 (95.0%)
+[PROGRESS] mid_phi2: 96/100 (96.0%)
+[PROGRESS] mid_phi2: 97/100 (97.0%)
+[PROGRESS] mid_phi2: 98/100 (98.0%)
+[PROGRESS] mid_phi2: 99/100 (99.0%)
+[PROGRESS] mid_phi2: 100/100 (100.0%)
+[TIMING] mid_phi2 전체 요약 completed in 1291.03 seconds
+[DONE] Experiment
+[INFO] step_end=2026-01-20T04:32:22.765998
+
+[STEP 4] Evaluation
+[INFO] step_start=2026-01-20T04:32:22.766035
+
+[STEP] 규모 small 평가
+[INFO] step_start=2026-01-20T04:32:22.766055
+[TIMING] ROUGE 계산 started at 2026-01-20T04:32:22.766090
+[TIMING] ROUGE 계산 completed in 0.58 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T04:32:23.349022
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.74 seconds, 135.78 sentences/sec
+[TIMING] BERTScore 계산 completed in 3.07 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T04:32:26.416067
+[TIMING] BLEU 계산 completed in 0.07 seconds
+
+[STATS] === small 결과 ===
+[STATS] rouge1=0.0879
+[STATS] rouge2=0.0193
+[STATS] rougeL=0.0834
+[STATS] bert_score_p=0.6478
+[STATS] bert_score_r=0.6605
+[STATS] bert_score_f1=0.6535
+[STATS] bleu=0.0240
+[STATS] length_ratio=1.4474
+[STATS] compression_ratio=0.1487
+[STATS] params=124M
+[STATS] avg_inference_time=0.9997
+[STATS] total_inference_time=99.9741
+
+[STEP] 규모 mid_phi2 평가
+[INFO] step_start=2026-01-20T04:32:26.485084
+[TIMING] ROUGE 계산 started at 2026-01-20T04:32:26.485099
+[TIMING] ROUGE 계산 completed in 0.00 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T04:32:26.488990
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.75 seconds, 133.44 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.61 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T04:32:29.101197
+[TIMING] BLEU 계산 completed in 0.04 seconds
+
+[STATS] === mid_phi2 결과 ===
+[STATS] rouge1=0.0236
+[STATS] rouge2=0.0000
+[STATS] rougeL=0.0236
+[STATS] bert_score_p=0.5870
+[STATS] bert_score_r=0.6047
+[STATS] bert_score_f1=0.5952
+[STATS] bleu=0.0010
+[STATS] length_ratio=1.4238
+[STATS] compression_ratio=0.2315
+[STATS] params=2.7B
+[STATS] avg_inference_time=12.9100
+[STATS] total_inference_time=1290.9987
+[DONE] Evaluation
+[INFO] step_end=2026-01-20T04:32:29.139879
+[INFO] Results saved: outputs/s6_model_scale/20260120_040849/result.json
+
+[STATS] === 최종 결과 ===
+[STATS] scales={'small': {'rouge1': np.float64(0.08788861576533005), 'rouge2': np.float64(0.019253181738896025), 'rougeL': np.float64(0.0833529553473167), 'bert_score_p': 0.6477658748626709, 'bert_score_r': 0.6605320572853088, 'bert_score_f1': 0.6535270810127258, 'bleu': 0.02400921766260446, 'length_ratio': np.float64(1.4474063496658212), 'compression_ratio': np.float64(0.148694101024582), 'params': '124M', 'avg_inference_time': 0.9997409510612488, 'total_inference_time': 99.97409510612488}, 'mid_phi2': {'rouge1': np.float64(0.02357936507936508), 'rouge2': np.float64(0.0), 'rougeL': np.float64(0.02357936507936508), 'bert_score_p': 0.5869743824005127, 'bert_score_r': 0.6047017574310303, 'bert_score_f1': 0.595212996006012, 'bleu': 0.0010243909223833084, 'length_ratio': np.float64(1.423799689025661), 'compression_ratio': np.float64(0.2315153305771317), 'params': '2.7B', 'avg_inference_time': 12.909986889362335, 'total_inference_time': 1290.9986889362335}}
+[STATS] efficiency={'small': {'score_per_second': np.float64(0.08337455343690338), 'params': '124M'}, 'mid_phi2': {'score_per_second': np.float64(0.0018264437664761825), 'params': '2.7B'}, 'best': 'small'}
+[STATS] ranking={'rouge1': ['small', 'mid_phi2'], 'rouge2': ['small', 'mid_phi2'], 'rougeL': ['small', 'mid_phi2'], 'avg_inference_time': ['small', 'mid_phi2']}
+============================================================
+[INFO] === Execution Completed ===
+[INFO] end_timestamp=2026-01-20T04:32:29.159603
+============================================================
+
+[INFO] 실험 완료: success
+
+==============================================
+[INFO] === SCENARIO 6 COMPLETE ===
+[INFO] job=63476
+[INFO] end=Tue 20 Jan 2026 04:32:30 AM KST
+==============================================
+
+[INFO] 생성된 결과 파일:
+outputs/s6_model_scale/20260120_040849/metrics.json
+outputs/s6_model_scale/20260120_040849/predictions_mid_phi2.json
+outputs/s6_model_scale/20260120_040849/predictions_small.json
+outputs/s6_model_scale/20260120_040849/result.json

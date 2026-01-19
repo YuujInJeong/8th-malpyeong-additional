@@ -1,0 +1,61 @@
+{
+  "scales": {
+    "small": {
+      "rouge1": 0.08788861576533005,
+      "rouge2": 0.019253181738896025,
+      "rougeL": 0.0833529553473167,
+      "bert_score_p": 0.6477658748626709,
+      "bert_score_r": 0.6605320572853088,
+      "bert_score_f1": 0.6535270810127258,
+      "bleu": 0.02400921766260446,
+      "length_ratio": 1.4474063496658212,
+      "compression_ratio": 0.148694101024582,
+      "params": "124M",
+      "avg_inference_time": 0.9997409510612488,
+      "total_inference_time": 99.97409510612488
+    },
+    "mid_phi2": {
+      "rouge1": 0.02357936507936508,
+      "rouge2": 0.0,
+      "rougeL": 0.02357936507936508,
+      "bert_score_p": 0.5869743824005127,
+      "bert_score_r": 0.6047017574310303,
+      "bert_score_f1": 0.595212996006012,
+      "bleu": 0.0010243909223833084,
+      "length_ratio": 1.423799689025661,
+      "compression_ratio": 0.2315153305771317,
+      "params": "2.7B",
+      "avg_inference_time": 12.909986889362335,
+      "total_inference_time": 1290.9986889362335
+    }
+  },
+  "efficiency": {
+    "small": {
+      "score_per_second": 0.08337455343690338,
+      "params": "124M"
+    },
+    "mid_phi2": {
+      "score_per_second": 0.0018264437664761825,
+      "params": "2.7B"
+    },
+    "best": "small"
+  },
+  "ranking": {
+    "rouge1": [
+      "small",
+      "mid_phi2"
+    ],
+    "rouge2": [
+      "small",
+      "mid_phi2"
+    ],
+    "rougeL": [
+      "small",
+      "mid_phi2"
+    ],
+    "avg_inference_time": [
+      "small",
+      "mid_phi2"
+    ]
+  }
+}

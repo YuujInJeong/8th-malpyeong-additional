@@ -1,0 +1,220 @@
+==============================================
+[INFO] === SCENARIO 5: PIVOT TRANSLATION ===
+[INFO] job=63475
+[INFO] job_name=s5_pivot
+[INFO] partition=batch_ugrad
+[INFO] host=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/bin/python
+[INFO] start=Tue 20 Jan 2026 03:59:00 AM KST
+==============================================
+Tue Jan 20 03:59:00 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.07             Driver Version: 535.161.07   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:20:00.0 Off |                  N/A |
+| 56%   47C    P8              39W / 350W |      1MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+[INFO] PROJECT_ROOT=/data/guswns0429/repos/malpyeong_parliament
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[OK] Conda activated: /data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] torch=2.7.1+cu118
+[INFO] cuda=True
+[INFO] device=NVIDIA GeForce RTX 3090
+[INFO] gpu_memory=25.4GB
+
+[INFO] === RUNNING SCENARIO 5 ===
+[INFO] 주의: 번역이 느려서 샘플 수 적게 설정
+[INFO] Scenario: s5_pivot_translation
+[INFO] Timestamp: 20260120_035903
+[INFO] Output dir: outputs/s5_pivot_translation/20260120_035903
+============================================================
+[INFO] === NAMS Experiment Environment Info ===
+[INFO] timestamp=2026-01-20T03:59:03.535536
+[INFO] hostname=aurora-g7
+[INFO] pwd=/data/guswns0429/repos/malpyeong_parliament
+[INFO] python=/data/guswns0429/anaconda3/envs/nams/bin/python
+[INFO] python_version=3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+[INFO] slurm_job_id=63475
+[INFO] slurm_job_name=s5_pivot
+[INFO] slurm_partition=batch_ugrad
+[INFO] slurm_nodelist=aurora-g7
+[INFO] HF_HOME=/data/guswns0429/.cache/huggingface
+[INFO] TRANSFORMERS_CACHE=/data/guswns0429/.cache/huggingface/transformers
+[INFO] torch_version=2.7.1+cu118
+[INFO] cuda_available=True
+[INFO] cuda_version=11.8
+[INFO] gpu_count=1
+[INFO] gpu_0_name=NVIDIA GeForce RTX 3090
+[INFO] gpu_0_memory=25.4GB
+============================================================
+
+[STEP 1] 시나리오 실행: s5_pivot_translation
+[INFO] step_start=2026-01-20T03:59:03.571364
+
+[STEP 2] Setup
+[INFO] step_start=2026-01-20T03:59:03.571382
+[INFO] 데이터 로드: /data/guswns0429/repos/malpyeong_parliament/data/processed/v2/processed_data.json
+[INFO] 로드된 문서 수: 2222
+[INFO] 데이터 로드: 10 문서
+
+[STEP] 번역 모델 로드
+[INFO] step_start=2026-01-20T03:59:17.276696
+[TIMING] NLLB 로드 started at 2026-01-20T03:59:17.276742
+[TIMING] NLLB 로드 completed in 160.66 seconds
+[INFO] 번역 모델 로드 완료: facebook/nllb-200-distilled-600M
+
+[STEP] 요약 모델 로드
+[INFO] step_start=2026-01-20T04:01:57.941194
+[INFO] Summarizer initialized: microsoft/phi-2
+[INFO] Device: cuda
+
+[STEP] 모델 로드: microsoft/phi-2
+[INFO] step_start=2026-01-20T04:01:57.945381
+[TIMING] Tokenizer 로드 started at 2026-01-20T04:01:57.945396
+[TIMING] Tokenizer 로드 completed in 0.76 seconds
+[TIMING] Model 로드 started at 2026-01-20T04:01:58.701447
+[TIMING] Model 로드 completed in 2.57 seconds
+[DONE] 모델 로드
+[INFO] step_end=2026-01-20T04:02:01.271859
+[INFO] model=microsoft/phi-2
+[INFO] device=cuda
+[INFO] quantization=none
+[DONE] Setup
+[INFO] step_end=2026-01-20T04:02:01.271908
+
+[STEP 3] Experiment
+[INFO] step_start=2026-01-20T04:02:01.271922
+[PROGRESS] 문서 처리: 1/10 (10.0%)
+[DEBUG] doc 0: 한→영 번역 중...
+[DEBUG] doc 0: 영어 요약 중...
+[DEBUG] doc 0: 영→한 번역 중...
+[PROGRESS] 문서 처리: 2/10 (20.0%)
+[DEBUG] doc 1: 한→영 번역 중...
+[DEBUG] doc 1: 영어 요약 중...
+[DEBUG] doc 1: 영→한 번역 중...
+[PROGRESS] 문서 처리: 3/10 (30.0%)
+[DEBUG] doc 2: 한→영 번역 중...
+[DEBUG] doc 2: 영어 요약 중...
+[DEBUG] doc 2: 영→한 번역 중...
+[PROGRESS] 문서 처리: 4/10 (40.0%)
+[DEBUG] doc 3: 한→영 번역 중...
+[DEBUG] doc 3: 영어 요약 중...
+[DEBUG] doc 3: 영→한 번역 중...
+[PROGRESS] 문서 처리: 5/10 (50.0%)
+[DEBUG] doc 4: 한→영 번역 중...
+[DEBUG] doc 4: 영어 요약 중...
+[DEBUG] doc 4: 영→한 번역 중...
+[PROGRESS] 문서 처리: 6/10 (60.0%)
+[DEBUG] doc 5: 한→영 번역 중...
+[DEBUG] doc 5: 영어 요약 중...
+[DEBUG] doc 5: 영→한 번역 중...
+[PROGRESS] 문서 처리: 7/10 (70.0%)
+[DEBUG] doc 6: 한→영 번역 중...
+[DEBUG] doc 6: 영어 요약 중...
+[DEBUG] doc 6: 영→한 번역 중...
+[PROGRESS] 문서 처리: 8/10 (80.0%)
+[DEBUG] doc 7: 한→영 번역 중...
+[DEBUG] doc 7: 영어 요약 중...
+[DEBUG] doc 7: 영→한 번역 중...
+[PROGRESS] 문서 처리: 9/10 (90.0%)
+[DEBUG] doc 8: 한→영 번역 중...
+[DEBUG] doc 8: 영어 요약 중...
+[DEBUG] doc 8: 영→한 번역 중...
+[PROGRESS] 문서 처리: 10/10 (100.0%)
+[DEBUG] doc 9: 한→영 번역 중...
+[DEBUG] doc 9: 영어 요약 중...
+[DEBUG] doc 9: 영→한 번역 중...
+[DONE] Experiment
+[INFO] step_end=2026-01-20T04:08:38.229055
+
+[STEP 4] Evaluation
+[INFO] step_start=2026-01-20T04:08:38.229099
+
+[STEP] direct 방식 평가
+[INFO] step_start=2026-01-20T04:08:38.229117
+[TIMING] ROUGE 계산 started at 2026-01-20T04:08:38.229165
+[TIMING] ROUGE 계산 completed in 0.33 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T04:08:38.561713
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.13 seconds, 76.26 sentences/sec
+[TIMING] BERTScore 계산 completed in 2.33 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T04:08:40.887570
+[TIMING] BLEU 계산 completed in 0.04 seconds
+
+[STATS] === direct 결과 ===
+[STATS] rouge1=0.0410
+[STATS] rouge2=0.0000
+[STATS] rougeL=0.0410
+[STATS] bert_score_p=0.5759
+[STATS] bert_score_r=0.6054
+[STATS] bert_score_f1=0.5894
+[STATS] bleu=0.0010
+[STATS] length_ratio=1.2862
+[STATS] compression_ratio=0.0000
+
+[STEP] pivot 방식 평가
+[INFO] step_start=2026-01-20T04:08:40.923758
+[TIMING] ROUGE 계산 started at 2026-01-20T04:08:40.923775
+[TIMING] ROUGE 계산 completed in 0.00 seconds
+[TIMING] BERTScore 계산 started at 2026-01-20T04:08:40.925003
+calculating scores...
+computing bert embedding.
+computing greedy matching.
+done in 0.15 seconds, 65.73 sentences/sec
+[TIMING] BERTScore 계산 completed in 1.97 seconds
+[TIMING] BLEU 계산 started at 2026-01-20T04:08:42.899406
+[TIMING] BLEU 계산 completed in 0.01 seconds
+
+[STATS] === pivot 결과 ===
+[STATS] rouge1=0.0605
+[STATS] rouge2=0.0000
+[STATS] rougeL=0.0605
+[STATS] bert_score_p=0.6178
+[STATS] bert_score_r=0.6152
+[STATS] bert_score_f1=0.6154
+[STATS] bleu=0.0003
+[STATS] length_ratio=4.3075
+[STATS] compression_ratio=0.0000
+[DONE] Evaluation
+[INFO] step_end=2026-01-20T04:08:42.909558
+[INFO] Results saved: outputs/s5_pivot_translation/20260120_035903/result.json
+
+[STATS] === 최종 결과 ===
+[STATS] direct={'rouge1': np.float64(0.04104166666666667), 'rouge2': np.float64(0.0), 'rougeL': np.float64(0.04104166666666667), 'bert_score_p': 0.5758649110794067, 'bert_score_r': 0.6054274439811707, 'bert_score_f1': 0.5893896818161011, 'bleu': 0.0010396404079027197, 'length_ratio': np.float64(1.2861685807547703), 'compression_ratio': 0.0}
+[STATS] pivot={'rouge1': np.float64(0.06046620046620047), 'rouge2': np.float64(0.0), 'rougeL': np.float64(0.06046620046620047), 'bert_score_p': 0.6178148984909058, 'bert_score_r': 0.6151938438415527, 'bert_score_f1': 0.6154004335403442, 'bleu': 0.00029577401366463, 'length_ratio': np.float64(4.307460919016441), 'compression_ratio': 0.0}
+[STATS] comparison={'rouge1_diff': np.float64(0.0194245337995338), 'rouge2_diff': np.float64(0.0), 'rougeL_diff': np.float64(0.0194245337995338), 'better_method': 'pivot'}
+============================================================
+[INFO] === Execution Completed ===
+[INFO] end_timestamp=2026-01-20T04:08:42.911378
+============================================================
+
+[INFO] 실험 완료: success
+
+==============================================
+[INFO] === SCENARIO 5 COMPLETE ===
+[INFO] job=63475
+[INFO] end=Tue 20 Jan 2026 04:08:44 AM KST
+==============================================
+
+[INFO] 생성된 결과 파일:
+outputs/s5_pivot_translation/20260120_035903/metrics.json
+outputs/s5_pivot_translation/20260120_035903/predictions_pivot.json
+outputs/s5_pivot_translation/20260120_035903/result.json
+outputs/s5_pivot_translation/20260120_035903/predictions_direct.json

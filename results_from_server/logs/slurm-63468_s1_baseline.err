@@ -1,0 +1,7 @@
+/data/guswns0429/anaconda3/envs/nams/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+You passed `num_labels=3` which is incompatible to the `id2label` map of length `2`.
+You passed `num_labels=3` which is incompatible to the `id2label` map of length `2`.
+You passed `num_labels=3` which is incompatible to the `id2label` map of length `2`.
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:00<00:01,  3.36it/s] 33%|███▎      | 2/6 [00:00<00:00,  4.52it/s] 67%|██████▋   | 4/6 [00:00<00:00,  7.29it/s]100%|██████████| 6/6 [00:00<00:00,  8.52it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:00,  3.96it/s]100%|██████████| 4/4 [00:00<00:00, 13.75it/s]
