@@ -1,0 +1,47 @@
+# md 파일 제외 (문서는 별도 관리)
+*.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# 환경
+.env
+.venv
+env/
+venv/
+
+# 데이터 및 출력 (용량 큼)
+raw/
+data/
+outputs/
+logs/
+*.json
+*.jsonl
+
+# 모델 캐시
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude
+.claude/
+
+# 기타
+*.pdf

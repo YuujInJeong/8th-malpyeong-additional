@@ -1,0 +1,112 @@
+# NAMS Experiments - 기본 설정
+
+# 프로젝트 경로 (환경변수로 오버라이드 가능)
+project:
+  name: "nams_experiments"
+  # root는 환경변수 PROJECT_ROOT 사용
+
+# 데이터 경로
+data:
+  raw_dir: "raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  default_version: "v2"
+
+# 전처리 설정
+preprocess:
+  versions:
+    - v0  # raw 그대로
+    - v1  # 불용 제거 + 결정문 태깅
+    - v2  # 안건 분리 + KEY/IMP 태깅
+
+  # Stage 2: 불용 제거
+  ritual_patterns:
+    - "^(의사진행|개의|산회|휴회|정회|속개).*합니다"
+    - "^(좌석|착석).*해.*주.*시.*기.*바랍니다"
+    - "^(감사합니다|수고하셨습니다|고맙습니다)[\\.]?$"
+
+  # Stage 2: 결정문 패턴
+  decision_patterns:
+    - "(가결|부결|채택|의결).*되었습니다"
+    - "(원안|수정안).*의결"
+
+  # Stage 4: TF-IDF 중요도
+  tfidf:
+    top_ratio: 0.3
+    min_length: 20
+
+# 모델 설정
+models:
+  # Seq2Seq 모델
+  seq2seq:
+    kobart:
+      name: "gogamza/kobart-summarization"
+      max_input_length: 1024
+      max_output_length: 256
+
+    t5_ko:
+      name: "paust/pko-t5-base"
+      max_input_length: 512
+      max_output_length: 256
+
+  # Causal LM 모델
+  causal:
+    phi2:
+      name: "microsoft/phi-2"
+      max_input_length: 2048
+      max_new_tokens: 512
+      load_4bit: false
+
+    phi3:
+      name: "microsoft/Phi-3-mini-4k-instruct"
+      max_input_length: 4096
+      max_new_tokens: 512
+      load_4bit: false
+
+    mistral:
+      name: "mistralai/Mistral-7B-Instruct-v0.2"
+      max_input_length: 4096
+      max_new_tokens: 512
+      load_4bit: true
+
+  # Long-context 모델
+  longcontext:
+    longchat:
+      name: "lmsys/longchat-7b-16k"
+      max_input_length: 16384
+      max_new_tokens: 1024
+      load_4bit: true
+
+# 평가 설정
+evaluation:
+  metrics:
+    - rouge1
+    - rouge2
+    - rougeL
+    - bert_score
+    - bleu
+
+  bert_score:
+    model_type: "bert-base-multilingual-cased"
+    lang: "ko"
+
+# 실험 설정
+experiments:
+  default_max_samples: 100
+  seed: 42
+  output_dir: "outputs"
+
+# Slurm 설정
+slurm:
+  partition:
+    debug: "debug_ugrad"
+    batch: "batch_ugrad"
+  account: "ugrad"
+  default_gpu_mem: "20G"
+  default_time: "04:00:00"
+
+# 로깅 설정
+logging:
+  level: "INFO"
+  format: "[%(asctime)s] [%(levelname)s] %(message)s"
+  save_to_file: true
